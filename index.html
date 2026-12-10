@@ -1,859 +1,1166 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>New Auto Air Condition - Vehicle AC Experts | Gampaha, Sri Lanka</title>
+    <title>New Auto Air Condition | Car AC Repair & Vehicle Air Conditioning Services in Gampaha</title>
     <meta name="description"
-        content="New Auto Air Condition - Expert vehicle air conditioning services in Gampaha, Sri Lanka. AC gas recharge, repair, maintenance, leak detection & compressor replacement. 30+ years experience. Call 077 663 5799.">
+        content="New Auto Air Condition at 313/42 Walawwatta, Gampaha, Sri Lanka. Trusted specialists for car AC repair in Gampaha: vehicle A/C gas refilling, leak detection, compressor servicing, evaporator replacement, condenser cleaning, maintenance, and troubleshooting. Call 077 663 5799.">
+    <meta name="keywords"
+        content="Car AC Repair in Gampaha, Vehicle Air Conditioning Services in Gampaha, Auto AC Gampaha, Car AC Gas Refilling Gampaha, AC Leak Detection Gampaha, New Auto Air Condition">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#070E1A">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="New Auto Air Condition | Vehicle Air Conditioning Specialists in Gampaha">
+    <meta property="og:description"
+        content="Complete car & vehicle A/C repair in Gampaha: gas refilling, leak detection, compressor servicing, evaporator replacement, condenser cleaning & troubleshooting. Call 077 663 5799.">
+    <meta property="og:image" content="./assets/logo.png">
+    <meta property="og:locale" content="en_LK">
+
     <link rel="icon" type="image/png" href="./assets/logo.png">
-    <link rel="stylesheet" href="/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- LocalBusiness / AutoRepair Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "New Auto Air Condition",
+      "description": "Vehicle air conditioning specialist in Gampaha, Sri Lanka providing A/C gas refilling, leak detection, compressor servicing, evaporator replacement, condenser cleaning, system maintenance, and troubleshooting.",
+      "image": "./assets/logo.png",
+      "telephone": "+94776635799",
+      "email": "newautoaircondition@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "313/42 Walawwatta",
+        "addressLocality": "Gampaha",
+        "addressRegion": "Western Province",
+        "addressCountry": "LK"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.0778561,
+        "longitude": 80.0170332
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:30",
+          "closes": "17:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61579727490922",
+        "https://www.google.com/maps/place/New+Auto+Air+Condition/@7.0778561,80.0170332,17z/data=!4m8!3m7!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!8m2!3d7.0778561!4d80.0170332!9m1!1b1!16s%2Fg%2F11fst1xfg4"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Vehicle Air Conditioning Services",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vehicle A/C Gas Refilling"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "A/C Leak Detection"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Compressor Servicing"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Evaporator Replacement"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Condenser Cleaning"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "A/C System Maintenance"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "A/C Troubleshooting"}}
+        ]
+      }
+    }
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- ========== CURSOR GLOW ========== -->
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <!-- ========== SCROLL PROGRESS BAR ========== -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- ========== LOADING SCREEN ========== -->
-    <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading New Auto Air Condition">
-        <div class="loader-shell">
-            <div class="loader-brand">
-                <img src="./assets/logo.png" alt="" aria-hidden="true">
-            </div>
-            <div class="loader-system" aria-hidden="true">
-                <div class="loader-gauge">
-                    <div class="loader-gauge-ring"></div>
-                    <div class="loader-fan">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-                <div class="loader-airflow">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-            <div class="loader-text">
-                <span class="loader-kicker">Vehicle AC Specialists</span>
-                <strong>New Auto Air Condition</strong>
-                <small>Preparing your service experience</small>
-            </div>
-            <div class="loader-bar">
-                <div class="loader-bar-fill"></div>
-            </div>
-            <div class="loader-percent">Cooling system check</div>
-        </div>
-    </div>
     <!-- ========== HEADER / NAVBAR ========== -->
-    <header id="header">
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="#home" class="logo" aria-label="New Auto Air Condition home">
-                    <img src="./assets/logo.png" alt="New Auto Air Condition" class="brand-logo">
-                </a>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home" class="active"><span>Home</span></a></li>
-                    <li><a href="#about"><span>About</span></a></li>
-                    <li><a href="#services"><span>Services</span></a></li>
-                    <li><a href="#why-us"><span>Why Us</span></a></li>
-                    <li><a href="#gallery"><span>Gallery</span></a></li>
-                    <li><a href="#testimonials"><span>Reviews</span></a></li>
-                    <li><a href="#contact"><span>Contact</span></a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                        <i class="fas fa-moon"></i>
-                        <i class="fas fa-sun"></i>
-                    </button>
-                    <a href="tel:+94776635799" class="nav-cta">
-                        <i class="fas fa-phone"></i> <span>Call Now</span>
+    <header id="header" class="site-header">
+        <div class="top-utility-bar">
+            <div class="container utility-inner">
+                <div class="utility-left">
+                    <span><i class="fas fa-location-dot" aria-hidden="true"></i> 313/42 Walawwatta, Gampaha, Sri Lanka</span>
+                    <span class="utility-sep" aria-hidden="true">|</span>
+                    <span><i class="fas fa-clock" aria-hidden="true"></i> Mon – Sat: 8:30 AM – 5:00 PM · Closed Sun &amp; Poya Days</span>
+                    <span class="status-pill" id="workshopStatus" aria-live="polite">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Checking hours...</span>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=7.0778561,80.0170332" target="_blank" rel="noopener noreferrer" class="utility-link">
+                        <i class="fas fa-diamond-turn-right" aria-hidden="true"></i> Directions
+                    </a>
+                    <a href="tel:+94776635799" class="utility-link utility-phone">
+                        <i class="fas fa-phone" aria-hidden="true"></i> 077 663 5799
                     </a>
                 </div>
-                <div class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            </div>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container nav-container">
+                <a href="#home" class="brand" aria-label="New Auto Air Condition home">
+                    <img src="./assets/logo.png" alt="New Auto Air Condition" class="brand-logo" width="168" height="52">
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#why-us" class="nav-link">Why Us</a></li>
+                    <li><a href="#gallery" class="nav-link">Our Work</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20vehicle%20A%2FC%20service."
+                        target="_blank" rel="noopener noreferrer" class="btn btn-silver-outline btn-sm nav-wa">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="tel:+94776635799" class="btn btn-primary btn-sm nav-call">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <span>Call 077 663 5799</span>
+                    </a>
+                    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- ========== MOBILE NAV OVERLAY ========== -->
-    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 
-    <!-- ========== HERO SECTION ========== -->
-    <section id="home" class="hero">
-        <div class="hero-bg-orbs">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
-        </div>
-        <div class="hero-noise"></div>
-        <div class="hero-grid-pattern"></div>
-        <div class="hero-content">
-            <!-- <div class="hero-badge" data-reveal>
-                <div class="badge-dot"></div>
-                Certified AC Specialists
-            </div> -->
-            <h1 data-reveal>
-                Expert Vehicle
-                <span class="gradient-text">Air Conditioning</span>
-                Services
-            </h1>
-            <p class="hero-desc" data-reveal>Keep your ride cool and comfortable. We specialize in auto AC repair,
-                maintenance, and installation for all vehicle makes and models.</p>
-            <div class="hero-buttons" data-reveal>
-                <a href="#contact" class="btn btn-primary btn-glow">
-                    <i class="fas fa-calendar-check"></i> Book Appointment
-                </a>
-                <a href="#services" class="btn btn-glass">
-                    <i class="fas fa-wrench"></i> Our Services
-                </a>
+    <main id="main-content">
+        <!-- ========== HERO SECTION ========== -->
+        <section id="home" class="hero">
+            <div class="hero-media" aria-hidden="true">
+                <img src="./assets/images/work-car.jpg" alt="" class="hero-bg-img" fetchpriority="high" width="1200" height="720">
+                <div class="hero-scrim"></div>
             </div>
-            <div class="hero-stats" data-reveal>
-                <div class="stat-card glass-card">
-                    <span class="stat-number" data-target="30">0</span><span class="stat-suffix">+</span>
-                    <span class="stat-label">Years Experience</span>
-                </div>
-                <div class="stat-card glass-card">
-                    <span class="stat-number" data-target="5000">0</span><span class="stat-suffix">+</span>
-                    <span class="stat-label">Vehicles Serviced</span>
-                </div>
-                <div class="stat-card glass-card">
-                    <span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span>
-                    <span class="stat-label">Satisfaction Rate</span>
-                </div>
-            </div>
-        </div>
-        <div class="hero-scroll">
-            <a href="#about">
-                <div class="scroll-indicator">
-                    <div class="scroll-dot"></div>
-                </div>
-            </a>
-        </div>
-    </section>
 
-    <!-- ========== MARQUEE SECTION ========== -->
-    <section class="marquee-section">
-        <div class="marquee-track">
-            <div class="marquee-content">
-                <span><i class="fas fa-snowflake"></i> AC Gas Recharge</span>
-                <span><i class="fas fa-tools"></i> Expert Repairs</span>
-                <span><i class="fas fa-shield-alt"></i> Warranty Included</span>
-                <span><i class="fas fa-car"></i> All Vehicles</span>
-                <span><i class="fas fa-clock"></i> Same Day Service</span>
-                <span><i class="fas fa-dollar-sign"></i> Fair Pricing</span>
-                <span><i class="fas fa-snowflake"></i> AC Gas Recharge</span>
-                <span><i class="fas fa-tools"></i> Expert Repairs</span>
-                <span><i class="fas fa-shield-alt"></i> Warranty Included</span>
-                <span><i class="fas fa-car"></i> All Vehicles</span>
-                <span><i class="fas fa-clock"></i> Same Day Service</span>
-                <span><i class="fas fa-dollar-sign"></i> Fair Pricing</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== ABOUT SECTION ========== -->
-    <section id="about" class="about section">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image" data-reveal>
-                    <div class="about-img-wrapper">
-                        <div class="about-img-placeholder">
-                            <i class="fas fa-car"></i>
-                            <span>Auto AC Experts</span>
-                        </div>
-                        <div class="about-img-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-copy" data-reveal>
+                    <div class="eyebrow-pill">
+                        <i class="fas fa-snowflake" aria-hidden="true"></i>
+                        <span>Vehicle Air Conditioning Specialist · Gampaha</span>
                     </div>
-                    <div class="experience-badge glass-card">
-                        <span class="exp-number">30+</span>
-                        <span class="exp-text">Years of<br>Experience</span>
-                    </div>
-                </div>
-                <div class="about-content" data-reveal>
-                    <div class="section-label">
-                        <div class="label-line"></div>
-                        About Us
-                    </div>
-                    <h2>Your Trusted Partner for <span class="gradient-text">Vehicle AC Solutions</span></h2>
-                    <p class="about-lead">We are a team of certified automotive air conditioning specialists dedicated
-                        to keeping you cool on the road. With over 30 years of experience, we've built our reputation on
-                        quality workmanship and honest service.</p>
-                    <p>From simple AC recharge to complex compressor replacements, our technicians handle it all with
-                        precision and care. We use state-of-the-art diagnostic equipment and genuine parts to ensure
-                        your vehicle's AC system performs at its best.</p>
-                    <div class="about-features">
-                        <div class="about-feature">
-                            <div class="feature-check"><i class="fas fa-check"></i></div>
-                            <span>Certified Technicians</span>
-                        </div>
-                        <div class="about-feature">
-                            <div class="feature-check"><i class="fas fa-check"></i></div>
-                            <span>Genuine Spare Parts</span>
-                        </div>
-                        <div class="about-feature">
-                            <div class="feature-check"><i class="fas fa-check"></i></div>
-                            <span>All Makes & Models</span>
-                        </div>
-                        <div class="about-feature">
-                            <div class="feature-check"><i class="fas fa-check"></i></div>
-                            <span>Warranty on Repairs</span>
-                        </div>
-                        <div class="about-feature">
-                            <div class="feature-check"><i class="fas fa-check"></i></div>
-                            <span>Affordable Pricing</span>
-                        </div>
-                        <div class="about-feature">
-                            <div class="feature-check"><i class="fas fa-check"></i></div>
-                            <span>Quick Turnaround</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary btn-glow">
-                        <i class="fas fa-arrow-right"></i> Get In Touch
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== SERVICES SECTION ========== -->
-    <section id="services" class="services section">
-        <div class="container">
-            <div class="section-header" data-reveal>
-                <div class="section-label center">
-                    <div class="label-line"></div>
-                    What We Offer
-                    <div class="label-line"></div>
-                </div>
-                <h2>Our Professional <span class="gradient-text">AC Services</span></h2>
-                <p>Comprehensive auto air conditioning solutions to keep your vehicle comfortable year-round</p>
-            </div>
-            <div class="services-bento">
-                <div class="service-card bento-card" data-tilt data-reveal>
-                    <div class="card-shine"></div>
-                    <div class="service-icon">
-                        <i class="fas fa-snowflake"></i>
-                    </div>
-                    <h3>AC Gas Recharge</h3>
-                    <p>Complete refrigerant recharge service using eco-friendly R134a and R1234yf gas for optimal
-                        cooling performance.</p>
-                    <ul class="service-features">
-                        <li><i class="fas fa-check"></i> Leak detection included</li>
-                        <li><i class="fas fa-check"></i> Pressure testing</li>
-                        <li><i class="fas fa-check"></i> Performance check</li>
-                    </ul>
-                    <a href="#contact" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="service-card bento-card featured" data-tilt data-reveal>
-                    <div class="card-shine"></div>
-                    <div class="service-badge">
-                        <i class="fas fa-fire"></i> Most Popular
-                    </div>
-                    <div class="service-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3>AC Repair & Fix</h3>
-                    <p>Expert diagnosis and repair of all AC system components including compressors, condensers, and
-                        evaporators.</p>
-                    <ul class="service-features">
-                        <li><i class="fas fa-check"></i> Compressor repair</li>
-                        <li><i class="fas fa-check"></i> Warranty included</li>
-                    </ul>
-                    <a href="#contact" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="service-card bento-card" data-tilt data-reveal>
-                    <div class="card-shine"></div>
-                    <div class="service-icon">
-                        <i class="fas fa-wind"></i>
-                    </div>
-                    <h3>AC Maintenance</h3>
-                    <p>Preventive maintenance service to extend AC life, improve efficiency, and prevent costly
-                        breakdowns.</p>
-                    <ul class="service-features">
-                        <li><i class="fas fa-check"></i> Filter replacement</li>
-                        <li><i class="fas fa-check"></i> System cleaning</li>
-                        <li><i class="fas fa-check"></i> Belt inspection</li>
-                    </ul>
-                    <a href="#contact" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="service-card bento-card" data-tilt data-reveal>
-                    <div class="card-shine"></div>
-                    <div class="service-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>Leak Detection</h3>
-                    <p>Advanced UV dye and electronic leak detection to find and fix refrigerant leaks quickly and
-                        accurately.</p>
-                    <ul class="service-features">
-                        <li><i class="fas fa-check"></i> UV dye testing</li>
-                        <li><i class="fas fa-check"></i> Electronic detection</li>
-                        <li><i class="fas fa-check"></i> Seal replacement</li>
-                    </ul>
-                    <a href="#contact" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="service-card bento-card" data-tilt data-reveal>
-                    <div class="card-shine"></div>
-                    <div class="service-icon">
-                        <i class="fas fa-exchange-alt"></i>
-                    </div>
-                    <h3>Compressor Replacement</h3>
-                    <p>Full compressor replacement with genuine or OEM-quality parts, including system flush and
-                        recharge.</p>
-                    <ul class="service-features">
-                        <li><i class="fas fa-check"></i> OEM quality parts</li>
-                        <li><i class="fas fa-check"></i> Complete system flush</li>
-                        <li><i class="fas fa-check"></i> 1-year warranty</li>
-                    </ul>
-                    <a href="#contact" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="service-card bento-card" data-tilt data-reveal>
-                    <div class="card-shine"></div>
-                    <div class="service-icon">
-                        <i class="fas fa-plus-circle"></i>
-                    </div>
-                    <h3>New AC Installation</h3>
-                    <p>Professional installation of aftermarket AC systems for vehicles without factory air
-                        conditioning.</p>
-                    <ul class="service-features">
-                        <li><i class="fas fa-check"></i> Custom fitting</li>
-                        <li><i class="fas fa-check"></i> Top-brand systems</li>
-                        <li><i class="fas fa-check"></i> Full installation</li>
-                    </ul>
-                    <a href="#contact" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== WHY CHOOSE US ========== -->
-    <section id="why-us" class="why-us section">
-        <div class="why-us-bg">
-            <div class="orb orb-4"></div>
-            <div class="orb orb-5"></div>
-        </div>
-        <div class="container">
-            <div class="section-header light" data-reveal>
-                <div class="section-label center">
-                    <div class="label-line light"></div>
-                    Why Choose Us
-                    <div class="label-line light"></div>
-                </div>
-                <h2>What Makes Us <span class="gradient-text">Different</span></h2>
-                <p>We go above and beyond to deliver exceptional auto AC services</p>
-            </div>
-            <div class="why-grid">
-                <div class="why-card glass-card" data-reveal>
-                    <div class="why-icon"><i class="fas fa-user-tie"></i></div>
-                    <h3>Expert Technicians</h3>
-                    <p>Our team is fully certified and trained on the latest AC technologies for all vehicle types.</p>
-                </div>
-                <div class="why-card glass-card" data-reveal>
-                    <div class="why-icon"><i class="fas fa-dollar-sign"></i></div>
-                    <h3>Fair Pricing</h3>
-                    <p>Transparent pricing with no hidden fees. We provide upfront quotes before any work begins.</p>
-                </div>
-                <div class="why-card glass-card" data-reveal>
-                    <div class="why-icon"><i class="fas fa-clock"></i></div>
-                    <h3>Fast Service</h3>
-                    <p>Most repairs completed same-day so you can get back on the road quickly and comfortably.</p>
-                </div>
-                <div class="why-card glass-card" data-reveal>
-                    <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h3>Service Warranty</h3>
-                    <p>All our repairs come with a warranty for your peace of mind and complete satisfaction.</p>
-                </div>
-                <div class="why-card glass-card" data-reveal>
-                    <div class="why-icon"><i class="fas fa-car"></i></div>
-                    <h3>All Vehicles</h3>
-                    <p>We service all makes and models — cars, trucks, SUVs, vans, and commercial vehicles.</p>
-                </div>
-                <div class="why-card glass-card" data-reveal>
-                    <div class="why-icon"><i class="fas fa-laptop"></i></div>
-                    <h3>Modern Equipment</h3>
-                    <p>State-of-the-art diagnostic tools and equipment for accurate and efficient AC repairs.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== PROCESS SECTION ========== -->
-    <section class="process section">
-        <div class="container">
-            <div class="section-header" data-reveal>
-                <div class="section-label center">
-                    <div class="label-line"></div>
-                    How It Works
-                    <div class="label-line"></div>
-                </div>
-                <h2>Our Simple <span class="gradient-text">4-Step Process</span></h2>
-                <p>Getting your AC fixed is easy with us</p>
-            </div>
-            <div class="process-grid">
-                <div class="process-step" data-reveal>
-                    <div class="step-number">01</div>
-                    <div class="step-icon-wrap">
-                        <div class="step-icon"><i class="fas fa-phone-alt"></i></div>
-                        <svg class="step-ring" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="46" />
-                        </svg>
-                    </div>
-                    <h3>Contact Us</h3>
-                    <p>Call us or fill out the online form to schedule your appointment.</p>
-                </div>
-                <div class="process-connector">
-                    <div class="connector-line"></div>
-                </div>
-                <div class="process-step" data-reveal>
-                    <div class="step-number">02</div>
-                    <div class="step-icon-wrap">
-                        <div class="step-icon"><i class="fas fa-stethoscope"></i></div>
-                        <svg class="step-ring" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="46" />
-                        </svg>
-                    </div>
-                    <h3>Diagnosis</h3>
-                    <p>Our experts thoroughly inspect and diagnose your AC system.</p>
-                </div>
-                <div class="process-connector">
-                    <div class="connector-line"></div>
-                </div>
-                <div class="process-step" data-reveal>
-                    <div class="step-number">03</div>
-                    <div class="step-icon-wrap">
-                        <div class="step-icon"><i class="fas fa-wrench"></i></div>
-                        <svg class="step-ring" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="46" />
-                        </svg>
-                    </div>
-                    <h3>Repair</h3>
-                    <p>We fix the issue with quality parts and expert craftsmanship.</p>
-                </div>
-                <div class="process-connector">
-                    <div class="connector-line"></div>
-                </div>
-                <div class="process-step" data-reveal>
-                    <div class="step-number">04</div>
-                    <div class="step-icon-wrap">
-                        <div class="step-icon"><i class="fas fa-smile"></i></div>
-                        <svg class="step-ring" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="46" />
-                        </svg>
-                    </div>
-                    <h3>Enjoy the Cool</h3>
-                    <p>Drive away with a perfectly working AC and a smile.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== GALLERY SECTION ========== -->
-    <section id="gallery" class="gallery section">
-        <div class="container">
-            <div class="section-header" data-reveal>
-                <div class="section-label center">
-                    <div class="label-line"></div>
-                    Our Work
-                    <div class="label-line"></div>
-                </div>
-                <h2>Service <span class="gradient-text">Gallery</span></h2>
-                <p>A glimpse into our workshop and the quality work we deliver</p>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item" data-reveal>
-                    <div class="gallery-placeholder">
-                        <i class="fas fa-fan"></i>
-                        <span>AC Compressor Repair</span>
-                    </div>
-                    <div class="gallery-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
-                </div>
-                <div class="gallery-item" data-reveal>
-                    <div class="gallery-placeholder">
-                        <i class="fas fa-thermometer-half"></i>
-                        <span>Leak Check</span>
-                    </div>
-                    <div class="gallery-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
-                </div>
-                <div class="gallery-item" data-reveal>
-                    <div class="gallery-placeholder">
-                        <i class="fas fa-snowflake"></i>
-                        <span>Gas Recharge</span>
-                    </div>
-                    <div class="gallery-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
-                </div>
-                <div class="gallery-item" data-reveal>
-                    <div class="gallery-placeholder">
-                        <i class="fas fa-car-side"></i>
-                        <span>Full AC Installation</span>
-                    </div>
-                    <div class="gallery-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
-                </div>
-                <div class="gallery-item" data-reveal>
-                    <div class="gallery-placeholder">
-                        <i class="fas fa-tools"></i>
-                        <span>Workshop</span>
-                    </div>
-                    <div class="gallery-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
-                </div>
-                <div class="gallery-item" data-reveal>
-                    <div class="gallery-placeholder">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <span>Performance Testing</span>
-                    </div>
-                    <div class="gallery-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== TESTIMONIALS SECTION ========== -->
-    <section id="testimonials" class="testimonials section">
-        <div class="container">
-            <div class="section-header" data-reveal>
-                <div class="section-label center">
-                    <div class="label-line"></div>
-                    Testimonials
-                    <div class="label-line"></div>
-                </div>
-                <h2>What Our <span class="gradient-text">Customers Say</span></h2>
-                <p>Real reviews from our satisfied customers on Google</p>
-            </div>
-            <!-- Google Rating Badge -->
-            <div class="google-rating" data-reveal>
-                <a href="https://www.google.com/maps/place/New+Auto+Air+Condition/@7.0778561,80.0170332,17z/data=!4m8!3m7!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!8m2!3d7.0778561!4d80.0170332!9m1!1b1!16s%2Fg%2F11fst1xfg4?entry=ttu&g_ep=EgoyMDI2MDIxMS4wIKXMDSoASAFQAw%3D%3D"
-                    target="_blank" class="rating-badge glass-card">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 92" class="google-logo">
-                        <path fill="#4285F4"
-                            d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
-                        <path fill="#EA4335"
-                            d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
-                        <path fill="#FBBC05"
-                            d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" />
-                        <path fill="#4285F4" d="M225 3v65h-9.5V3h9.5z" />
-                        <path fill="#34A853"
-                            d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" />
-                        <path fill="#EA4335"
-                            d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" />
-                    </svg>
-                    <div class="rating-info">
-                        <div class="rating-score">4.8</div>
-                        <div class="rating-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                        </div>
-                        <div class="rating-text">Based on Google Reviews</div>
-                    </div>
-                </a>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card bento-card" data-tilt data-reveal>
-                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                    <p>"Excellent service! My car's AC was not cooling properly and they fixed it the same day. Very
-                        professional team with 30+ years of experience. Highly recommend New Auto Air Condition in
-                        Gampaha!"</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">K</div>
-                        <div>
-                            <strong>Kasun Perera</strong>
-                            <span>Toyota Aqua Owner</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card bento-card" data-tilt data-reveal>
-                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                    <p>"Best auto AC shop in Gampaha! They diagnosed the gas leak quickly and the repair cost was very
-                        reasonable. High-quality spare parts at affordable prices. My AC is ice cold now. Thank you!"
+                    <h1>Precision Car A/C Repair &amp; Cooling Care in <span class="text-silver-gradient">Gampaha</span></h1>
+                    <p class="hero-lead">
+                        New Auto Air Condition delivers accurate diagnostics, leak-checked refrigerant refilling, and dependable A/C component repairs for sedans, SUVs, hybrids, vans, and commercial vehicles.
                     </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">N</div>
-                        <div>
-                            <strong>Nimal Jayawardena</strong>
-                            <span>Suzuki Wagon R Owner</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card bento-card" data-tilt data-reveal>
-                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                    <p>"I've been coming here for years. They always do a great job and are very honest about what needs
-                        to be done. All repairs done with warranty. No unnecessary repairs. Best in the area!"</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">C</div>
-                        <div>
-                            <strong>Chaminda Silva</strong>
-                            <span>Honda Vezel Owner</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="reviews-cta" data-reveal>
-                <a href="https://www.google.com/maps/place/New+Auto+Air+Condition/@7.0778561,80.0170332,17z/data=!4m8!3m7!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!8m2!3d7.0778561!4d80.0170332!9m1!1b1!16s%2Fg%2F11fst1xfg4?entry=ttu&g_ep=EgoyMDI2MDIxMS4wIKXMDSoASAFQAw%3D%3D"
-                    target="_blank" class="btn btn-outline-dark">
-                    <i class="fab fa-google"></i> See All Reviews on Google
-                </a>
-            </div>
-        </div>
-    </section>
 
-    <!-- ========== CTA BANNER ========== -->
-    <section class="cta-banner">
-        <div class="cta-bg-orbs">
-            <div class="orb orb-6"></div>
-            <div class="orb orb-7"></div>
-        </div>
-        <div class="cta-noise"></div>
-        <div class="container">
-            <div class="cta-content" data-reveal>
-                <div class="cta-icon-pulse">
-                    <i class="fas fa-temperature-low"></i>
+                    <div class="hero-cta-group">
+                        <a href="tel:+94776635799" class="btn btn-primary btn-lg">
+                            <i class="fas fa-phone-volume" aria-hidden="true"></i>
+                            <span>Call Now: 077 663 5799</span>
+                        </a>
+                        <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20need%20help%20with%20my%20vehicle%27s%20A%2FC%20system."
+                            target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            <span>WhatsApp Inquiry</span>
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=7.0778561,80.0170332"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-silver-outline btn-lg">
+                            <i class="fas fa-location-arrow" aria-hidden="true"></i>
+                            <span>Directions</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-row">
+                        <div class="trust-item">
+                            <i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i>
+                            <div>
+                                <strong>Fault-First Inspection</strong>
+                                <span>Pinpoint leaks before refilling</span>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-car" aria-hidden="true"></i>
+                            <div>
+                                <strong>All Vehicle Types</strong>
+                                <span>Cars, SUVs, Hybrids &amp; Vans</span>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-map-pin" aria-hidden="true"></i>
+                            <div>
+                                <strong>313/42 Walawwatta</strong>
+                                <span>Mon – Sat · 8:30 AM – 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <h2>Is Your Car AC Not Cooling?</h2>
-                <p>Don't suffer in the heat! Get expert AC service today. Call us now or book an appointment online.</p>
-                <div class="cta-buttons">
-                    <a href="tel:+94776635799" class="btn btn-white btn-glow">
-                        <i class="fas fa-phone"></i> Call: 077 663 5799
-                    </a>
-                    <a href="https://wa.me/94776635799" target="_blank" class="btn btn-whatsapp btn-glow">
-                        <i class="fab fa-whatsapp"></i> WhatsApp Us
-                    </a>
+
+                <aside class="hero-card" data-reveal aria-label="Workshop quick overview">
+                    <div class="hero-card-image">
+                        <img src="./assets/images/work-diag.jpg" alt="Vehicle engine bay A/C compressor and belt assembly" width="1400" height="788">
+                        <span class="hero-card-badge">Dedicated Auto A/C Bay</span>
+                    </div>
+                    <div class="hero-card-body">
+                        <h2>Common A/C Symptoms We Solve</h2>
+                        <ul class="symptom-list">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Blowing warm or weak air in traffic</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Gas draining repeatedly due to leaks</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Unusual compressor noise or clutch slip</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Musty odour or clogged cabin airflow</li>
+                        </ul>
+                        <a href="#contact" class="hero-card-link">
+                            <span>Submit Your Vehicle Details</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ========== OPENING HOURS BAND (HOMEPAGE) ========== -->
+        <section id="opening-hours" class="hours-band" aria-label="Workshop opening hours">
+            <div class="container hours-band-inner" data-reveal>
+                <div class="hours-band-head">
+                    <span class="section-kicker">Workshop Schedule</span>
+                    <h2>Opening Hours</h2>
+                    <p>Plan your visit to our Gampaha workshop at <strong>313/42 Walawwatta</strong>.</p>
+                </div>
+
+                <div class="hours-cards-grid">
+                    <div class="schedule-card schedule-card-open">
+                        <div class="schedule-card-top">
+                            <span class="schedule-day">Monday – Saturday</span>
+                            <span class="schedule-badge badge-open">Open</span>
+                        </div>
+                        <strong class="schedule-time">8:30 AM – 5:00 PM</strong>
+                    </div>
+
+                    <div class="schedule-card schedule-card-closed">
+                        <div class="schedule-card-top">
+                            <span class="schedule-day">Sunday</span>
+                            <span class="schedule-badge badge-closed">Closed</span>
+                        </div>
+                        <strong class="schedule-time">Closed All Day</strong>
+                    </div>
+
+                    <div class="schedule-card schedule-card-closed">
+                        <div class="schedule-card-top">
+                            <span class="schedule-day">Poya Days</span>
+                            <span class="schedule-badge badge-closed">Closed</span>
+                        </div>
+                        <strong class="schedule-time">Closed All Day</strong>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== CONTACT SECTION ========== -->
-    <section id="contact" class="contact section">
-        <div class="container">
-            <div class="section-header" data-reveal>
-                <div class="section-label center">
-                    <div class="label-line"></div>
-                    Get In Touch
-                    <div class="label-line"></div>
+        <!-- ========== SERVICES SECTION ========== -->
+        <section id="services" class="section section-light">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Our Core Services</span>
+                    <h2>Specialized Vehicle Air Conditioning Services</h2>
+                    <p>Focused exclusively on automotive air conditioning systems — from routine gas top-ups and cleaning to full component diagnostics and replacement.</p>
                 </div>
-                <h2>Contact <span class="gradient-text">Us</span></h2>
-                <p>Schedule your appointment or ask us anything</p>
+
+                <div class="services-grid">
+                    <!-- 1. Vehicle A/C Gas Refilling -->
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-snowflake" aria-hidden="true"></i></div>
+                            <span class="service-code">01</span>
+                        </div>
+                        <h3>Vehicle A/C Gas Refilling</h3>
+                        <p>Accurate refrigerant evacuation, vacuuming, and refilling to manufacturer specifications for strong, steady cabin cooling.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Pressure &amp; vent temperature check</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Moisture removal via vacuuming</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Proper compressor oil balance</li>
+                        </ul>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="Vehicle A/C Gas Refilling">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20Vehicle%20A%2FC%20Gas%20Refilling."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about Vehicle A/C Gas Refilling">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 2. A/C Leak Detection -->
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></div>
+                            <span class="service-code">02</span>
+                        </div>
+                        <h3>A/C Leak Detection</h3>
+                        <p>Thorough pressure testing and UV/electronic leak inspection across hoses, O-rings, joints, condenser, and evaporator to stop repeat gas loss.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> System pressure hold testing</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Pipe, valve &amp; seal inspection</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Clear repair plan before refilling</li>
+                        </ul>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="A/C Leak Detection">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20A%2FC%20Leak%20Detection."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about A/C Leak Detection">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 3. Compressor Servicing -->
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-gears" aria-hidden="true"></i></div>
+                            <span class="service-code">03</span>
+                        </div>
+                        <h3>Compressor Servicing</h3>
+                        <p>Diagnosis, servicing, and replacement support for noisy, weak, or seized A/C compressors, clutches, pulleys, and control valves.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Clutch &amp; pulley bearing check</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Compression &amp; oil inspection</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Line flushing when required</li>
+                        </ul>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="Compressor Servicing">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20Compressor%20Servicing."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about Compressor Servicing">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 4. Evaporator Replacement -->
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+                            <span class="service-code">04</span>
+                        </div>
+                        <h3>Evaporator Replacement</h3>
+                        <p>Careful removal and replacement of leaking or corroded cooling coils inside the dashboard to restore clean, odour-free cold airflow.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Careful dashboard disassembly</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Cooling unit &amp; drain cleaning</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Expansion valve inspection</li>
+                        </ul>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="Evaporator Replacement">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20Evaporator%20Replacement."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about Evaporator Replacement">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 5. Condenser Cleaning -->
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-wind" aria-hidden="true"></i></div>
+                            <span class="service-code">05</span>
+                        </div>
+                        <h3>Condenser Cleaning</h3>
+                        <p>Safe cleaning of front condenser fins blocked by road dust and debris so heat dissipates properly and cooling stays strong in traffic.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Fin-safe external cleaning</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Cooling fan operation check</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> High-side pressure verification</li>
+                        </ul>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="Condenser Cleaning">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20Condenser%20Cleaning."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about Condenser Cleaning">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 6. A/C System Maintenance -->
+                    <article class="service-card" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></div>
+                            <span class="service-code">06</span>
+                        </div>
+                        <h3>A/C System Maintenance</h3>
+                        <p>Preventive servicing to keep cabin air fresh, maintain proper refrigerant pressures, and protect major components from premature wear.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Cabin filter &amp; blower inspection</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Belt &amp; hose condition check</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Full cooling efficiency test</li>
+                        </ul>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="A/C System Maintenance">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20A%2FC%20System%20Maintenance."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about A/C System Maintenance">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 7. A/C Troubleshooting -->
+                    <article class="service-card service-card-wide" data-reveal>
+                        <div class="service-card-top">
+                            <div class="service-icon"><i class="fas fa-stethoscope" aria-hidden="true"></i></div>
+                            <span class="service-code">07</span>
+                        </div>
+                        <div class="service-wide-body">
+                            <div>
+                                <h3>A/C Troubleshooting</h3>
+                                <p>Complete mechanical and electrical fault finding when your A/C cuts out intermittently, cools only while driving, trips fuses, or stops blowing cold air altogether.</p>
+                            </div>
+                            <ul class="service-points">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> High &amp; low pressure diagnostics</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Relay, sensor &amp; wiring checks</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Honest report before repair</li>
+                            </ul>
+                        </div>
+                        <div class="service-actions">
+                            <button type="button" class="btn-book-service" data-service="A/C Troubleshooting">
+                                Book This Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20need%20A%2FC%20Troubleshooting%20for%20my%20vehicle."
+                                target="_blank" rel="noopener noreferrer" class="btn-wa-inline" aria-label="WhatsApp about A/C Troubleshooting">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
             </div>
-            <div class="contact-grid">
-                <div class="contact-info" data-reveal>
-                    <div class="contact-card glass-card">
-                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div>
-                            <h4>Visit Us</h4>
-                            <p>313/42 Walawwatta,<br>Gampaha, Sri Lanka</p>
-                        </div>
-                    </div>
-                    <div class="contact-card glass-card">
-                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
-                        <div>
-                            <h4>Call Us</h4>
-                            <p>077 663 5799</p>
-                        </div>
-                    </div>
-                    <div class="contact-card glass-card">
-                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                        <div>
-                            <h4>Email Us</h4>
-                            <p>newautoaircondition@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-card glass-card">
-                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
-                        <div>
-                            <h4>Working Hours</h4>
-                            <p>Mon - Sat: 9:00 AM - 7:00 PM<br>Sunday: Closed</p>
-                        </div>
-                    </div>
-                    <div class="contact-socials">
-                        <a href="https://www.facebook.com/profile.php?id=61579727490922" class="social-link"><i
-                                class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        </section>
 
-                        <a href="https://wa.me/94776635799" class="social-link"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.google.com/maps/place/New+Auto+Air+Condition/@7.0778561,80.0170332,17z/data=!4m16!1m9!3m8!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!2sNew+Auto+Air+Condition!8m2!3d7.0778561!4d80.0170332!9m1!1b1!16s%2Fg%2F11fst1xfg4!3m5!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!8m2!3d7.0778561!4d80.0170332!16s%2Fg%2F11fst1xfg4?entry=ttu&g_ep=EgoyMDI2MDIxMS4wIKXMDSoASAFQAw%3D%3D"
-                            class="social-link"><i class="fab fa-google"></i></a>
+        <!-- ========== ABOUT US SECTION ========== -->
+        <section id="about" class="section section-navy">
+            <div class="container about-grid">
+                <div class="about-media" data-reveal>
+                    <div class="about-photo-main">
+                        <img src="./assets/images/work-mechanic.jpg" alt="Technician inspecting a vehicle engine bay at New Auto Air Condition" loading="lazy" width="1400" height="933">
+                    </div>
+                    <div class="about-photo-inset">
+                        <img src="./assets/images/work-tools.jpg" alt="Organized automotive repair wrenches and diagnostic tools" loading="lazy" width="1200" height="800">
                     </div>
                 </div>
-                <div class="contact-form-wrapper bento-card" data-reveal>
-                    <form id="contactForm" class="contact-form" novalidate>
-                        <h3><i class="fas fa-calendar-check"></i> Book an Appointment</h3>
-                        <div class="form-row">
-                            <div class="form-group floating">
-                                <input type="text" id="name" name="name" placeholder=" " required>
-                                <label for="name"><i class="fas fa-user"></i> Your Name</label>
-                            </div>
-                            <div class="form-group floating">
-                                <input type="tel" id="phone" name="phone" placeholder=" " required>
-                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group floating">
-                                <input type="email" id="email" name="email" placeholder=" ">
-                                <label for="email"><i class="fas fa-envelope"></i> Email</label>
-                            </div>
-                            <div class="form-group floating">
-                                <input type="text" id="vehicle" name="vehicle" placeholder=" ">
-                                <label for="vehicle"><i class="fas fa-car"></i> Vehicle Model</label>
+
+                <div class="about-content" data-reveal>
+                    <span class="section-kicker">About New Auto Air Condition</span>
+                    <h2>Focused Automotive A/C Expertise Built on <span class="text-silver-gradient">Honest Diagnostics</span></h2>
+                    <p class="about-lead">
+                        Located at 313/42 Walawwatta, Gampaha, New Auto Air Condition is a dedicated vehicle air conditioning workshop focused on diagnosing the root cause of cooling issues rather than offering temporary fixes.
+                    </p>
+                    <p>
+                        Sri Lanka's warm climate and stop-and-go traffic place heavy demand on automotive cooling systems. Whether a vehicle needs a simple condenser clean, careful leak detection, compressor servicing, or dashboard evaporator replacement, our goal is straightforward: explain the issue clearly, use reliable parts, and return your vehicle with crisp, dependable cooling.
+                    </p>
+
+                    <div class="about-pillars">
+                        <div class="pillar-item">
+                            <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            <div>
+                                <strong>Specialized Workshop</strong>
+                                <span>Dedicated solely to vehicle A/C diagnostics, repair &amp; maintenance</span>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="service"><i class="fas fa-cog"></i> Service Required</label>
-                            <select id="service" name="service" required>
-                                <option value="">Select a service</option>
-                                <option value="ac-recharge">AC Gas Recharge</option>
-                                <option value="ac-repair">AC Repair & Fix</option>
-                                <option value="ac-maintenance">AC Maintenance</option>
-                                <option value="leak-detection">Leak Detection</option>
-                                <option value="compressor">Compressor Replacement</option>
-                                <option value="new-installation">New AC Installation</option>
-                                <option value="other">Other</option>
-                            </select>
+                        <div class="pillar-item">
+                            <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            <div>
+                                <strong>Clear Communication</strong>
+                                <span>We show you the fault and explain options before replacing parts</span>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="message"><i class="fas fa-comment"></i> Message</label>
-                            <textarea id="message" name="message" rows="4"
-                                placeholder="Describe your AC issue..."></textarea>
+                        <div class="pillar-item">
+                            <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            <div>
+                                <strong>Careful Workmanship</strong>
+                                <span>Clean handling of dashboards, seals, pipes, and engine bay wiring</span>
+                            </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-glow btn-full">
-                            <i class="fas fa-paper-plane"></i> Send via WhatsApp
+                        <div class="pillar-item">
+                            <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            <div>
+                                <strong>Customer Satisfaction First</strong>
+                                <span>Thorough cooling and pressure verification before vehicle handover</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-cta-row">
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-calendar-check" aria-hidden="true"></i> Request Service Inquiry
+                        </a>
+                        <a href="tel:+94776635799" class="btn btn-silver-outline">
+                            <i class="fas fa-phone" aria-hidden="true"></i> Speak With Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== WHY CHOOSE US ========== -->
+        <section id="why-us" class="section section-obsidian">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Why Choose Us</span>
+                    <h2>Reliable Service Standards for Every Vehicle</h2>
+                    <p>Drivers across Gampaha choose us for practical troubleshooting, respectful vehicle care, and direct workshop accountability.</p>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card" data-reveal>
+                        <div class="why-icon"><i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+                        <h3>Root-Cause Diagnostics</h3>
+                        <p>Topping up gas into a leaking system wastes your money. We pressure-test and inspect lines first so repairs actually last.</p>
+                    </div>
+                    <div class="why-card" data-reveal>
+                        <div class="why-icon"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i></div>
+                        <h3>Transparent Estimates</h3>
+                        <p>You receive clear, straightforward feedback on what needs repair or replacement before any major work proceeds.</p>
+                    </div>
+                    <div class="why-card" data-reveal>
+                        <div class="why-icon"><i class="fas fa-car-side" aria-hidden="true"></i></div>
+                        <h3>All Makes &amp; Models</h3>
+                        <p>From daily hatchbacks and sedans to SUVs, vans, hybrids, and commercial vehicles — we service a wide range of A/C systems.</p>
+                    </div>
+                    <div class="why-card" data-reveal>
+                        <div class="why-icon"><i class="fas fa-gauge-high" aria-hidden="true"></i></div>
+                        <h3>Proper Service Tools</h3>
+                        <p>Manifold pressure gauges, vacuum recovery equipment, and leak detection tools help ensure accurate refrigerant charging.</p>
+                    </div>
+                    <div class="why-card" data-reveal>
+                        <div class="why-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                        <h3>Convenient Workshop Hours</h3>
+                        <p>Open Monday through Saturday from 8:30 AM to 5:00 PM (closed on Sundays and Poya Days) for planned diagnostics and same-day care.</p>
+                    </div>
+                    <div class="why-card" data-reveal>
+                        <div class="why-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
+                        <h3>Easy Phone &amp; WhatsApp Access</h3>
+                        <p>Send your vehicle make, model, and A/C symptoms directly on WhatsApp or call 077 663 5799 for quick guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== BEFORE & AFTER + WORK GALLERY ========== -->
+        <section id="gallery" class="section section-light">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Completed Work &amp; Service Cases</span>
+                    <h2>Before &amp; After A/C Restoration Gallery</h2>
+                    <p>Explore how targeted cleaning, leak repair, and component replacement restore cooling performance inside the workshop.</p>
+                </div>
+
+                <!-- Interactive Before & After Comparison Cases -->
+                <div class="ba-showcase" data-reveal>
+                    <div class="ba-tabs" role="tablist" aria-label="Before and after service examples">
+                        <button type="button" class="ba-tab active" role="tab" aria-selected="true" data-ba-case="condenser">
+                            Condenser Cleaning
                         </button>
-                    </form>
+                        <button type="button" class="ba-tab" role="tab" aria-selected="false" data-ba-case="evaporator">
+                            Evaporator Replacement
+                        </button>
+                        <button type="button" class="ba-tab" role="tab" aria-selected="false" data-ba-case="compressor">
+                            Compressor &amp; Pressure Service
+                        </button>
+                    </div>
+
+                    <div class="ba-panel" id="baPanel">
+                        <div class="ba-comparison-grid">
+                            <div class="ba-state ba-before">
+                                <span class="ba-badge ba-badge-before"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Before Service</span>
+                                <h3 id="baBeforeTitle">Dust-Clogged Condenser &amp; Weak Traffic Cooling</h3>
+                                <p id="baBeforeDesc">Built-up road dust and grime blocked airflow across the condenser fins, causing high system pressure and warm air whenever the vehicle slowed down.</p>
+                                <ul id="baBeforeList" class="ba-checklist">
+                                    <li><i class="fas fa-xmark" aria-hidden="true"></i> Restricted airflow through front condenser core</li>
+                                    <li><i class="fas fa-xmark" aria-hidden="true"></i> Elevated high-side head pressure at idle</li>
+                                    <li><i class="fas fa-xmark" aria-hidden="true"></i> Weak cabin cooling during midday traffic</li>
+                                </ul>
+                            </div>
+
+                            <div class="ba-divider" aria-hidden="true">
+                                <div class="ba-arrow-badge"><i class="fas fa-arrow-right"></i></div>
+                            </div>
+
+                            <div class="ba-state ba-after">
+                                <span class="ba-badge ba-badge-after"><i class="fas fa-snowflake" aria-hidden="true"></i> After Service</span>
+                                <h3 id="baAfterTitle">Cleared Condenser Fins &amp; Steady Cold Airflow</h3>
+                                <p id="baAfterDesc">Fin-safe condenser cleaning removed trapped debris, checked fan performance, and restored normal operating pressures even while idling in heat.</p>
+                                <ul id="baAfterList" class="ba-checklist">
+                                    <li><i class="fas fa-check" aria-hidden="true"></i> Full unobstructed airflow across condenser fins</li>
+                                    <li><i class="fas fa-check" aria-hidden="true"></i> Balanced high &amp; low refrigerant pressures</li>
+                                    <li><i class="fas fa-check" aria-hidden="true"></i> Crisp cold air maintained in city driving</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop & Completed Work Photo Gallery -->
+                <div class="gallery-filter-bar" role="tablist" aria-label="Filter workshop photos" data-reveal>
+                    <button type="button" class="gallery-filter active" data-filter="all" role="tab" aria-selected="true">All Photos</button>
+                    <button type="button" class="gallery-filter" data-filter="diagnostics" role="tab" aria-selected="false">Diagnostics &amp; Service</button>
+                    <button type="button" class="gallery-filter" data-filter="workshop" role="tab" aria-selected="false">Workshop &amp; Tools</button>
+                    <button type="button" class="gallery-filter" data-filter="completed" role="tab" aria-selected="false">Serviced Vehicles</button>
+                </div>
+
+                <div class="gallery-grid" id="workshopGallery">
+                    <article class="gallery-card" data-category="diagnostics" data-reveal tabindex="0"
+                        data-title="Compressor &amp; Belt Drive Inspection"
+                        data-description="Checking A/C compressor pulley, clutch engagement, and refrigerant lines inside the engine bay.">
+                        <img src="./assets/images/work-diag.jpg" alt="Close-up of vehicle A/C compressor pulley and drive belt in engine bay" loading="lazy" width="1400" height="788">
+                        <div class="gallery-card-caption">
+                            <span class="gallery-tag">Diagnostics</span>
+                            <h3>Compressor &amp; Line Inspection</h3>
+                            <p>Engine bay clutch &amp; pressure verification</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-category="diagnostics" data-reveal tabindex="0"
+                        data-title="Hands-On System Care"
+                        data-description="Careful inspection of under-hood A/C fittings, hoses, and fluid levels during service.">
+                        <img src="./assets/images/work-mechanic.jpg" alt="Technician inspecting modern vehicle engine bay" loading="lazy" width="1400" height="933">
+                        <div class="gallery-card-caption">
+                            <span class="gallery-tag">Service</span>
+                            <h3>Detailed Engine Bay Care</h3>
+                            <p>Precision inspection for all vehicle makes</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-category="workshop" data-reveal tabindex="0"
+                        data-title="Workshop Service Tools"
+                        data-description="Organized hand tools and dedicated automotive service equipment for clean mechanical work.">
+                        <img src="./assets/images/work-tools.jpg" alt="Organized steel wrenches and service tools in automotive workshop" loading="lazy" width="1200" height="800">
+                        <div class="gallery-card-caption">
+                            <span class="gallery-tag">Workshop</span>
+                            <h3>Professional Tooling</h3>
+                            <p>Prepared for clean disassembly and refitting</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-category="workshop" data-reveal tabindex="0"
+                        data-title="Dedicated Automotive Service Bay"
+                        data-description="Clean indoor workshop bay equipped for passenger sedans, SUVs, and performance vehicles.">
+                        <img src="./assets/images/work-car.jpg" alt="Vehicle inside dark modern automotive workshop bay" loading="lazy" width="1200" height="720">
+                        <div class="gallery-card-caption">
+                            <span class="gallery-tag">Workshop</span>
+                            <h3>Indoor Service Bay</h3>
+                            <p>Clean environment for delicate dashboard &amp; A/C work</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-category="completed" data-reveal tabindex="0"
+                        data-title="Road-Ready Cooling Performance"
+                        data-description="Final temperature and airflow check completed before handing the vehicle back to the customer.">
+                        <img src="./assets/images/work-sedan.jpg" alt="Black luxury sedan driving smoothly on highway after service" loading="lazy" width="1200" height="800">
+                        <div class="gallery-card-caption">
+                            <span class="gallery-tag">Completed</span>
+                            <h3>Tested for Everyday Driving</h3>
+                            <p>Consistent cabin comfort at speed and idle</p>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-category="completed" data-reveal tabindex="0"
+                        data-title="Full Cabin Comfort Restored"
+                        data-description="Vehicle inspected, leak-tested, and verified for reliable tropical cooling.">
+                        <img src="./assets/images/work-bay.jpg" alt="Silver coupe parked after completed automotive service" loading="lazy" width="900" height="1125">
+                        <div class="gallery-card-caption">
+                            <span class="gallery-tag">Completed</span>
+                            <h3>Ready for Sri Lankan Heat</h3>
+                            <p>Final A/C performance check passed</p>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <!-- Google Map Embed -->
-            <div class="map-container" data-reveal>
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0!2d80.0144583!3d7.0778561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fdf661cb6ca7%3A0x824b608a863c44bc!2sNew%20Auto%20Air%20Condition!5e0!3m2!1sen!2slk!4v1707700000000!5m2!1sen!2slk"
-                    width="100%" height="400" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+        </section>
+
+        <!-- ========== GOOGLE REVIEWS SECTION (AUTHENTIC - NO FAKE QUOTES) ========== -->
+        <section id="reviews" class="section section-navy">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Customer Feedback</span>
+                    <h2>Verified Customer Reviews on Google</h2>
+                    <p>We believe in complete transparency — view real feedback posted directly by our customers on our official Google Maps listing rather than curated placeholders.</p>
+                </div>
+
+                <div class="reviews-layout" data-reveal>
+                    <div class="google-profile-card">
+                        <div class="google-brand-row">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 92" class="google-wordmark" aria-label="Google">
+                                <path fill="#4285F4" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
+                                <path fill="#EA4335" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
+                                <path fill="#FBBC05" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" />
+                                <path fill="#4285F4" d="M225 3v65h-9.5V3h9.5z" />
+                                <path fill="#34A853" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" />
+                                <path fill="#EA4335" d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" />
+                            </svg>
+                            <span class="verified-listing-tag"><i class="fas fa-location-dot" aria-hidden="true"></i> Official Business Listing</span>
+                        </div>
+                        <h3>New Auto Air Condition — Gampaha</h3>
+                        <p>Check live customer ratings, photos, and reviews directly on our verified Google Maps profile before visiting our workshop.</p>
+                        <div class="google-profile-actions">
+                            <a href="https://www.google.com/maps/place/New+Auto+Air+Condition/@7.0778561,80.0170332,17z/data=!4m8!3m7!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!8m2!3d7.0778561!4d80.0170332!9m1!1b1!16s%2Fg%2F11fst1xfg4"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <i class="fab fa-google" aria-hidden="true"></i> View Real Google Reviews
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=61579727490922"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-silver-outline">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i> Visit Facebook Page
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="service-standards-list">
+                        <div class="standard-item">
+                            <span class="standard-num">01</span>
+                            <div>
+                                <h4>No Unnecessary Parts Replacement</h4>
+                                <p>If a fault is a minor seal, valve, or clogged condenser, we address that directly instead of pushing expensive replacements.</p>
+                            </div>
+                        </div>
+                        <div class="standard-item">
+                            <span class="standard-num">02</span>
+                            <div>
+                                <h4>Pre-Refill Leak Checks</h4>
+                                <p>We check system pressures before refilling gas so you know whether your system is sealed and holding properly.</p>
+                            </div>
+                        </div>
+                        <div class="standard-item">
+                            <span class="standard-num">03</span>
+                            <div>
+                                <h4>Show &amp; Explain Policy</h4>
+                                <p>Old or damaged components are shown to you alongside a clear explanation of the repair performed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- ========== FAQ SECTION ========== -->
+        <section id="faq" class="section section-light">
+            <div class="container faq-container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Common Questions</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Helpful answers for vehicle owners experiencing weak cooling, A/C odours, or compressor issues.</p>
+                </div>
+
+                <div class="faq-list" data-reveal>
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Why is my car A/C blowing warm air or cooling poorly in traffic?</span>
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Weak cooling — especially while stopped in traffic — is commonly caused by low refrigerant gas from a leak, a dirty or blocked condenser at the front of the car, a weak cooling fan, or declining compressor performance. A quick pressure and airflow inspection identifies the exact cause.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Should I just top up my A/C gas if the cooling stopped?</span>
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>In a sealed automotive A/C system, refrigerant does not get "used up." If gas is low, there is usually a leak at an O-ring, hose, valve, condenser, or evaporator. We recommend A/C leak detection before refilling so the new gas does not escape again.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Why does a bad or damp smell come from the A/C vents?</span>
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Musty odours usually come from dust, moisture, and buildup on the cabin filter or inside the evaporator box. Routine A/C system maintenance, filter inspection, and cleaning help restore clean, fresh cabin air.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>How long does an A/C inspection or gas refill usually take?</span>
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Basic troubleshooting, condenser cleaning, and gas refilling are normally completed the same day. More involved work such as dashboard evaporator replacement or major compressor servicing may take longer depending on vehicle model — call or WhatsApp us with your vehicle details for an accurate estimate.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Do you service hybrid cars, SUVs, vans, and commercial vehicles?</span>
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Yes. We handle sedans, hatchbacks, hybrid vehicles, SUVs, dual-A/C vans, and light commercial vehicles across common Japanese, Korean, and European makes in Sri Lanka.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Do I need to book an appointment before visiting?</span>
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel" hidden>
+                            <p>Walk-ins are welcome during our opening hours (Monday to Saturday, 8:30 AM – 5:00 PM; closed on Sundays and Poya Days), or you can call 077 663 5799 or send a WhatsApp inquiry using the form below so we can prepare for your vehicle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MID-PAGE CTA BANNER ========== -->
+        <section class="cta-strip">
+            <div class="container cta-strip-inner" data-reveal>
+                <div>
+                    <span class="section-kicker">Ready to Cool Down?</span>
+                    <h2>Need Fast Car A/C Diagnostics in Gampaha?</h2>
+                    <p>Call us directly or message on WhatsApp with your vehicle make, model, and issue.</p>
+                </div>
+                <div class="cta-strip-actions">
+                    <a href="tel:+94776635799" class="btn btn-white btn-lg">
+                        <i class="fas fa-phone" aria-hidden="true"></i> Call 077 663 5799
+                    </a>
+                    <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20book%20an%20A%2FC%20checkup."
+                        target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT & LOCATION SECTION ========== -->
+        <section id="contact" class="section section-obsidian">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Visit or Message Us</span>
+                    <h2>Contact New Auto Air Condition</h2>
+                    <p>Reach out by phone, WhatsApp, or submit your vehicle details below for a quick workshop response.</p>
+                </div>
+
+                <div class="contact-layout">
+                    <!-- Left: Contact Info + Hours + Directions -->
+                    <div class="contact-details" data-reveal>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Workshop Location</h3>
+                                <p>313/42 Walawwatta, Gampaha, Sri Lanka</p>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=7.0778561,80.0170332"
+                                    target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                                    Get Google Maps Directions <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-phone-volume" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Phone &amp; One-Tap Call</h3>
+                                <p><a href="tel:+94776635799" class="phone-link-lg">077 663 5799</a></p>
+                                <span class="muted-note">Tap to call directly from mobile</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon info-icon-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Direct WhatsApp</h3>
+                                <p>
+                                    <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20vehicle%20A%2FC%20service."
+                                        target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                                        Chat on WhatsApp (077 663 5799) <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    </a>
+                                </p>
+                                <span class="muted-note">Quick quotes &amp; appointment checks</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Email</h3>
+                                <p><a href="mailto:newautoaircondition@gmail.com" class="inline-action-link">newautoaircondition@gmail.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="info-card info-card-hours">
+                            <div class="info-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                            <div class="hours-card-body">
+                                <h3>Opening Hours</h3>
+                                <ul class="hours-list">
+                                    <li>
+                                        <span>Monday – Saturday</span>
+                                        <strong>8:30 AM – 5:00 PM</strong>
+                                    </li>
+                                    <li class="hours-row-closed">
+                                        <span>Sunday</span>
+                                        <strong class="hours-closed-pill">Closed</strong>
+                                    </li>
+                                    <li class="hours-row-closed">
+                                        <span>Poya Days</span>
+                                        <strong class="hours-closed-pill">Closed</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="social-row">
+                            <a href="https://www.facebook.com/profile.php?id=61579727490922" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://wa.me/94776635799" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.google.com/maps/place/New+Auto+Air+Condition/@7.0778561,80.0170332,17z/data=!4m8!3m7!1s0x3ae2fdf661cb6ca7:0x824b608a863c44bc!8m2!3d7.0778561!4d80.0170332!9m1!1b1!16s%2Fg%2F11fst1xfg4"
+                                target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+                                <i class="fab fa-google" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Vehicle Service Inquiry Form -->
+                    <div class="inquiry-panel" data-reveal>
+                        <form id="contactForm" class="inquiry-form" novalidate>
+                            <div class="form-head">
+                                <h3>Service Inquiry Form</h3>
+                                <p>Enter your vehicle details to send a pre-filled WhatsApp or email inquiry to our workshop.</p>
+                            </div>
+
+                            <div id="formErrorBanner" class="form-error-banner" role="alert" hidden></div>
+
+                            <div class="form-grid-2">
+                                <div class="field-group">
+                                    <label for="customerName">Your Name <span class="req">*</span></label>
+                                    <input type="text" id="customerName" name="name" autocomplete="name" placeholder="e.g. Ruwan Silva" required>
+                                    <span class="field-error" id="customerNameError"></span>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="customerPhone">Phone / WhatsApp Number <span class="req">*</span></label>
+                                    <input type="tel" id="customerPhone" name="phone" autocomplete="tel" placeholder="e.g. 077 123 4567" required>
+                                    <span class="field-error" id="customerPhoneError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-3">
+                                <div class="field-group">
+                                    <label for="vehicleMake">Vehicle Make <span class="req">*</span></label>
+                                    <input type="text" id="vehicleMake" name="make" placeholder="e.g. Toyota" required>
+                                    <span class="field-error" id="vehicleMakeError"></span>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="vehicleModel">Vehicle Model <span class="req">*</span></label>
+                                    <input type="text" id="vehicleModel" name="model" placeholder="e.g. Aqua / Vezel" required>
+                                    <span class="field-error" id="vehicleModelError"></span>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="vehicleYear">Year</label>
+                                    <input type="number" id="vehicleYear" name="year" min="1975" max="2027" placeholder="e.g. 2018">
+                                    <span class="field-error" id="vehicleYearError"></span>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="serviceType">Service Required <span class="req">*</span></label>
+                                <select id="serviceType" name="service" required>
+                                    <option value="">Select a service...</option>
+                                    <option value="Vehicle A/C Gas Refilling">Vehicle A/C Gas Refilling</option>
+                                    <option value="A/C Leak Detection">A/C Leak Detection</option>
+                                    <option value="Compressor Servicing">Compressor Servicing</option>
+                                    <option value="Evaporator Replacement">Evaporator Replacement</option>
+                                    <option value="Condenser Cleaning">Condenser Cleaning</option>
+                                    <option value="A/C System Maintenance">A/C System Maintenance</option>
+                                    <option value="A/C Troubleshooting">A/C Troubleshooting</option>
+                                    <option value="General A/C Inspection">Not Sure — General A/C Inspection</option>
+                                </select>
+                                <span class="field-error" id="serviceTypeError"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="acIssue">Describe the A/C Issue <span class="req">*</span></label>
+                                <textarea id="acIssue" name="issue" rows="3"
+                                    placeholder="e.g. A/C blows warm air in traffic, noisy when switched on, or gas leaked after a few weeks..." required></textarea>
+                                <span class="field-error" id="acIssueError"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-whatsapp btn-lg btn-full">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                <span>Send Vehicle Inquiry via WhatsApp</span>
+                            </button>
+                        </form>
+
+                        <div id="formSuccessState" class="form-success-state" hidden aria-live="polite">
+                            <div class="success-badge"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
+                            <h3>Inquiry Ready on WhatsApp</h3>
+                            <p>Your vehicle details have been formatted for <strong>New Auto Air Condition (077 663 5799)</strong>. If WhatsApp did not open automatically, use the buttons below.</p>
+                            <pre id="inquiryPreview" class="inquiry-preview"></pre>
+                            <div class="success-actions">
+                                <a id="reopenWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Open WhatsApp
+                                </a>
+                                <a id="sendEmailFallbackBtn" href="#" class="btn btn-silver-outline">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i> Send via Email
+                                </a>
+                                <button type="button" id="copyInquiryBtn" class="btn btn-silver-outline">
+                                    <i class="fas fa-copy" aria-hidden="true"></i> Copy Details
+                                </button>
+                                <button type="button" id="resetInquiryBtn" class="btn btn-primary">
+                                    New Inquiry
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="map-wrap" data-reveal>
+                    <div class="map-header">
+                        <div>
+                            <h3>Find Us in Walawwatta, Gampaha</h3>
+                            <p>313/42 Walawwatta, Gampaha, Sri Lanka</p>
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=7.0778561,80.0170332"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                            <i class="fas fa-diamond-turn-right" aria-hidden="true"></i> Open in Google Maps
+                        </a>
+                    </div>
+                    <iframe
+                        title="Map showing New Auto Air Condition at 313/42 Walawwatta, Gampaha, Sri Lanka"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0!2d80.0144583!3d7.0778561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fdf661cb6ca7%3A0x824b608a863c44bc!2sNew%20Auto%20Air%20Condition!5e0!3m2!1sen!2slk!4v1707700000000!5m2!1sen!2slk"
+                        width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- ========== FOOTER ========== -->
-    <footer class="footer">
-        <div class="footer-glow"></div>
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-col">
-                    <a href="#home" class="footer-logo" aria-label="New Auto Air Condition home">
-                        <img src="./assets/logo.png" alt="New Auto Air Condition" class="footer-brand-logo">
+                <div class="footer-brand-col">
+                    <a href="#home" aria-label="New Auto Air Condition home">
+                        <img src="./assets/logo.png" alt="New Auto Air Condition" class="footer-logo" width="180" height="56">
                     </a>
-                    <p>Your trusted partner for all vehicle air conditioning needs. Quality service, fair pricing, and
-                        expert technicians.</p>
-                    <div class="footer-socials">
-                        <a href="https://www.facebook.com/profile.php?id=61579727490922"><i
-                                class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/94776635799"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+                    <p>Vehicle air conditioning specialists in Gampaha, Sri Lanka. Honest diagnostics, clean workmanship, and reliable cooling care for every make and model.</p>
                 </div>
-                <div class="footer-col">
+
+                <div>
                     <h4>Quick Links</h4>
-                    <ul>
+                    <ul class="footer-links">
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Before &amp; After Work</a></li>
+                        <li><a href="#reviews">Google Reviews</a></li>
+                        <li><a href="#faq">FAQ</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
-                <div class="footer-col">
+
+                <div>
                     <h4>Our Services</h4>
-                    <ul>
-                        <li><a href="#services">AC Gas Recharge</a></li>
-                        <li><a href="#services">AC Repair</a></li>
-                        <li><a href="#services">AC Maintenance</a></li>
-                        <li><a href="#services">Leak Detection</a></li>
-                        <li><a href="#services">New Installation</a></li>
+                    <ul class="footer-links">
+                        <li><a href="#services">Vehicle A/C Gas Refilling</a></li>
+                        <li><a href="#services">A/C Leak Detection</a></li>
+                        <li><a href="#services">Compressor Servicing</a></li>
+                        <li><a href="#services">Evaporator Replacement</a></li>
+                        <li><a href="#services">Condenser Cleaning</a></li>
+                        <li><a href="#services">A/C System Maintenance</a></li>
+                        <li><a href="#services">A/C Troubleshooting</a></li>
                     </ul>
                 </div>
-                <div class="footer-col">
-                    <h4>Contact Info</h4>
-                    <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i> 313/42 Walawwatta, Gampaha</li>
-                        <li><i class="fas fa-phone"></i> 077 663 5799</li>
-                        <li><i class="fas fa-envelope"></i> newautoaircondition@gmail.com</li>
-                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 7PM</li>
+
+                <div>
+                    <h4>Workshop Details</h4>
+                    <ul class="footer-contact-list">
+                        <li><i class="fas fa-location-dot" aria-hidden="true"></i> <span>313/42 Walawwatta, Gampaha, Sri Lanka</span></li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+94776635799">077 663 5799</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/94776635799" target="_blank" rel="noopener noreferrer">WhatsApp: 077 663 5799</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:newautoaircondition@gmail.com">newautoaircondition@gmail.com</a></li>
+                        <li><i class="fas fa-clock" aria-hidden="true"></i> <span>Mon – Sat: 8:30 AM – 5:00 PM<br>Sunday &amp; Poya Days: Closed</span></li>
                     </ul>
                 </div>
             </div>
+
             <div class="footer-bottom">
-                <p>&copy; 2026 New Auto Air Condition. All Rights Reserved.</p>
+                <p>&copy; <span id="currentYear">2026</span> New Auto Air Condition · Gampaha, Sri Lanka.</p>
+                <div class="footer-bottom-links">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=7.0778561,80.0170332" target="_blank" rel="noopener noreferrer">Google Maps Directions</a>
+                    <a href="https://www.facebook.com/profile.php?id=61579727490922" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- ========== BACK TO TOP ========== -->
-    <a href="#home" id="backToTop" class="back-to-top">
-        <i class="fas fa-arrow-up"></i>
+    <!-- ========== LIGHTBOX MODAL ========== -->
+    <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Workshop photo preview">
+        <button type="button" class="lightbox-close" aria-label="Close preview"><i class="fas fa-xmark"></i></button>
+        <div class="lightbox-inner">
+            <img src="" alt="">
+            <div class="lightbox-meta">
+                <span>New Auto Air Condition · Gampaha</span>
+                <h3></h3>
+                <p></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DESKTOP WHATSAPP & BACK TO TOP ========== -->
+    <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20vehicle%20A%2FC%20service."
+        target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span>WhatsApp Us</span>
     </a>
 
-    <!-- ========== WHATSAPP FLOAT ========== -->
-    <a href="https://wa.me/94776635799" target="_blank" class="whatsapp-float">
-        <div class="whatsapp-pulse"></div>
-        <i class="fab fa-whatsapp"></i>
+    <a href="#home" id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </a>
 
     <!-- ========== MOBILE STICKY CTA BAR ========== -->
-    <div class="mobile-cta-bar" id="mobileCTABar">
-        <a href="tel:+94776635799" class="mobile-cta-btn mobile-cta-call">
-            <i class="fas fa-phone"></i>
+    <nav class="mobile-cta-bar" aria-label="Quick contact actions">
+        <a href="tel:+94776635799" class="m-cta m-cta-call">
+            <i class="fas fa-phone" aria-hidden="true"></i>
             <span>Call Now</span>
         </a>
-        <div class="mobile-cta-divider"></div>
-        <a href="https://wa.me/94776635799" target="_blank" class="mobile-cta-btn mobile-cta-whatsapp">
-            <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/94776635799?text=Hello%20New%20Auto%20Air%20Condition%2C%20I%20would%20like%20to%20inquire%20about%20vehicle%20A%2FC%20service."
+            target="_blank" rel="noopener noreferrer" class="m-cta m-cta-wa">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
             <span>WhatsApp</span>
         </a>
-        <div class="mobile-cta-divider"></div>
-        <a href="#contact" class="mobile-cta-btn mobile-cta-book">
-            <i class="fas fa-calendar-check"></i>
-            <span>Book</span>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=7.0778561,80.0170332"
+            target="_blank" rel="noopener noreferrer" class="m-cta m-cta-map">
+            <i class="fas fa-location-dot" aria-hidden="true"></i>
+            <span>Directions</span>
         </a>
-    </div>
+        <a href="#contact" class="m-cta m-cta-book">
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
+            <span>Inquire</span>
+        </a>
+    </nav>
 
     <script type="module" src="/js/script.js"></script>
 </body>
