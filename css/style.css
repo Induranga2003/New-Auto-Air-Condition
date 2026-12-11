@@ -553,7 +553,7 @@ h4 {
 
 .hero-card-image {
     position: relative;
-    height: 220px;
+    height: 270px;
     overflow: hidden;
     border-bottom: 1px solid var(--border-dark);
 }
@@ -562,6 +562,7 @@ h4 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 32%;
 }
 
 .hero-card-badge {
@@ -994,15 +995,16 @@ h4 {
 
 .about-photo-main img {
     width: 100%;
-    height: 410px;
+    height: 440px;
     object-fit: cover;
+    object-position: center 35%;
 }
 
 .about-photo-inset {
     position: absolute;
     right: -12px;
     bottom: 0;
-    width: 46%;
+    width: 44%;
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 3px solid var(--navy-deep);
@@ -1011,8 +1013,9 @@ h4 {
 
 .about-photo-inset img {
     width: 100%;
-    height: 150px;
+    height: 175px;
     object-fit: cover;
+    object-position: center;
 }
 
 .about-content h2 {
@@ -1313,8 +1316,9 @@ h4 {
 
 .gallery-card img {
     width: 100%;
-    height: 245px;
+    height: 310px;
     object-fit: cover;
+    object-position: center;
     transition: transform 0.45s var(--ease);
 }
 
@@ -1996,8 +2000,9 @@ h4 {
 
 .lightbox-inner img {
     width: 100%;
-    max-height: 68vh;
-    object-fit: cover;
+    max-height: 70vh;
+    object-fit: contain;
+    background: var(--black);
 }
 
 .lightbox-meta {
