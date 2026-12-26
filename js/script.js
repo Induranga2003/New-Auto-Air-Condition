@@ -1,507 +1,425 @@
 const WHATSAPP_NUMBER = '94776635799';
-const WORKSHOP_EMAIL = 'newautoaircondition@gmail.com';
-
-/* ==========================================================================
-   WORKSHOP LIVE HOURS (Asia/Colombo: Mon-Sat 08:30-17:00, Closed Sun & Poya)
-   ========================================================================== */
-function updateWorkshopStatus() {
-    const pill = document.getElementById('workshopStatus');
-    if (!pill) return;
-
-    const textEl = pill.querySelector('.status-text');
-    try {
-        const now = new Date();
-        const colomboParts = new Intl.DateTimeFormat('en-US', {
-            timeZone: 'Asia/Colombo',
-            weekday: 'short',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-        }).formatToParts(now);
-
-        const partMap = Object.fromEntries(colomboParts.map((p) => [p.type, p.value]));
-        const day = partMap.weekday;
-        const hour = parseInt(partMap.hour, 10);
-        const minute = parseInt(partMap.minute, 10);
-        const totalMinutes = hour * 60 + minute;
-
-        const isSunday = day === 'Sun';
-        const isOpen = !isSunday && totalMinutes >= 8 * 60 + 30 && totalMinutes < 17 * 60;
-
-        pill.classList.toggle('is-open', isOpen);
-        pill.classList.toggle('is-closed', !isOpen);
-        textEl.textContent = isOpen
-            ? 'Open Now · Closes 5:00 PM (Excl. Poya Days)'
-            : 'Closed Now · Mon–Sat 8:30 AM – 5:00 PM';
-    } catch {
-        textEl.textContent = 'Mon–Sat · 8:30 AM – 5:00 PM';
-    }
-}
 
 /* ==========================================================================
    MOBILE NAVIGATION DRAWER
    ========================================================================== */
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-const navOverlay = document.getElementById('navOverlay');
-const navAnchors = document.querySelectorAll('.nav-link');
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.site-nav');
 
-function setMobileMenuState(open) {
-    if (!hamburger || !navLinks) return;
-    hamburger.classList.toggle('active', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    navLinks.classList.toggle('open', open);
-    if (navOverlay) navOverlay.classList.toggle('active', open);
-    document.body.classList.toggle('nav-open', open);
+function closeMenu() {
+  if (!menuButton || !navigation) return;
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
 }
 
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        const isOpen = navLinks.classList.contains('open');
-        setMobileMenuState(!isOpen);
-    });
-}
+if (menuButton && navigation) {
+  menuButton.addEventListener('click', () => {
+    const isOpen = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
 
-if (navOverlay) {
-    navOverlay.addEventListener('click', () => setMobileMenuState(false));
-}
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
 
-navAnchors.forEach((link) => {
-    link.addEventListener('click', () => setMobileMenuState(false));
-});
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (navigation.classList.contains('open') && !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+      closeMenu();
+    }
+  });
+}
 
 /* ==========================================================================
-   ACTIVE NAV & BACK TO TOP ON SCROLL
+   CURRENT YEAR
    ========================================================================== */
-const backToTop = document.getElementById('backToTop');
-const trackedSections = document.querySelectorAll('main section[id]');
+const yearEl = document.getElementById('current-year');
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-function onScrollUpdate() {
-    if (backToTop) {
-        backToTop.classList.toggle('visible', window.scrollY > 480);
+/* ==========================================================================
+   SRI LANKA LOCAL DATE HELPERS (Asia/Colombo)
+   ========================================================================== */
+function getColomboNowParts() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Colombo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const dateStr = `${map.year}-${map.month}-${map.day}`;
+  const hour = parseInt(map.hour, 10);
+  const minute = parseInt(map.minute, 10);
+  return { dateStr, totalMinutes: hour * 60 + minute };
+}
+
+function addDays(isoDate, days) {
+  const date = new Date(`${isoDate}T00:00:00`);
+  date.setDate(date.getDate() + days);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getDayOfWeek(isoDate) {
+  return new Date(`${isoDate}T00:00:00`).getDay();
+}
+
+/* ==========================================================================
+   GUIDED WHATSAPP BOOKING FORM
+   ========================================================================== */
+const bookingForm = document.getElementById('booking-form');
+const bookingConfirmation = document.getElementById('booking-confirmation');
+const bookingDateInput = document.getElementById('booking-date');
+const bookingNoteInput = document.getElementById('booking-note');
+const errorSummary = document.getElementById('booking-error-summary');
+const previewText = document.getElementById('booking-preview-text');
+const waDirectLink = document.getElementById('booking-wa-link');
+const copyBtn = document.getElementById('booking-copy-btn');
+const editBtn = document.getElementById('booking-edit-btn');
+const quickDateButtons = document.querySelectorAll('.quick-date-btn');
+const symptomChips = document.querySelectorAll('.symptom-chip');
+
+function setFieldError(id, inputEl, message) {
+  const errorEl = document.getElementById(id);
+  if (errorEl) errorEl.textContent = message;
+  if (inputEl) inputEl.setAttribute('aria-invalid', 'true');
+}
+
+function clearFieldError(id, inputEl) {
+  const errorEl = document.getElementById(id);
+  if (errorEl) errorEl.textContent = '';
+  if (inputEl) inputEl.removeAttribute('aria-invalid');
+}
+
+function syncQuickDateButtons() {
+  if (!bookingDateInput) return;
+  const val = bookingDateInput.value;
+  quickDateButtons.forEach((btn) => {
+    btn.classList.toggle('is-selected', Boolean(val) && btn.dataset.dateValue === val);
+  });
+}
+
+if (bookingDateInput) {
+  const { dateStr: todayIso, totalMinutes } = getColomboNowParts();
+  bookingDateInput.min = todayIso;
+
+  const isTodaySunday = getDayOfWeek(todayIso) === 0;
+  const isPastCutoff = totalMinutes >= 16 * 60 + 30;
+
+  let nextOpenIso = addDays(todayIso, 1);
+  if (getDayOfWeek(nextOpenIso) === 0) nextOpenIso = addDays(nextOpenIso, 1);
+
+  let daysUntilSat = (6 - getDayOfWeek(todayIso) + 7) % 7;
+  if (daysUntilSat === 0 && isPastCutoff) daysUntilSat = 7;
+  const saturdayIso = addDays(todayIso, daysUntilSat);
+
+  quickDateButtons.forEach((btn) => {
+    const kind = btn.dataset.quickDate;
+    if (kind === 'today') {
+      if (isTodaySunday || isPastCutoff) {
+        btn.disabled = true;
+        btn.title = isTodaySunday ? 'Closed on Sundays' : 'Past today’s booking hours';
+      } else {
+        btn.dataset.dateValue = todayIso;
+      }
+    } else if (kind === 'next') {
+      btn.dataset.dateValue = nextOpenIso;
+    } else if (kind === 'saturday') {
+      btn.dataset.dateValue = saturdayIso;
     }
 
-    const scrollPos = window.scrollY + 140;
-    trackedSections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute('id');
-
-        if (scrollPos >= top && scrollPos < top + height) {
-            navAnchors.forEach((link) => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
-        }
-    });
-}
-
-window.addEventListener('scroll', onScrollUpdate, { passive: true });
-
-/* ==========================================================================
-   SCROLL REVEAL
-   ========================================================================== */
-const revealNodes = document.querySelectorAll('[data-reveal]');
-if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-    revealNodes.forEach((el) => revealObserver.observe(el));
-} else {
-    revealNodes.forEach((el) => el.classList.add('revealed'));
-}
-
-/* ==========================================================================
-   SERVICE CARD -> PREFILL INQUIRY FORM
-   ========================================================================== */
-const serviceSelect = document.getElementById('serviceType');
-const contactSection = document.getElementById('contact');
-const customerNameInput = document.getElementById('customerName');
-
-document.querySelectorAll('.btn-book-service').forEach((btn) => {
     btn.addEventListener('click', () => {
-        const selected = btn.dataset.service;
-        const form = document.getElementById('contactForm');
-        const successState = document.getElementById('formSuccessState');
-
-        if (successState && !successState.hidden && form) {
-            successState.hidden = true;
-            form.hidden = false;
-        }
-
-        if (serviceSelect && selected) {
-            serviceSelect.value = selected;
-            clearFieldError(serviceSelect);
-        }
-
-        if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        if (customerNameInput) {
-            setTimeout(() => customerNameInput.focus({ preventScroll: true }), 450);
-        }
+      if (btn.disabled || !btn.dataset.dateValue) return;
+      bookingDateInput.value = btn.dataset.dateValue;
+      clearFieldError('booking-date-error', bookingDateInput);
+      if (errorSummary) errorSummary.hidden = true;
+      syncQuickDateButtons();
     });
-});
+  });
 
-/* ==========================================================================
-   BEFORE & AFTER COMPARISON TABS
-   ========================================================================== */
-const beforeAfterCases = {
-    condenser: {
-        beforeTitle: 'Dust-Clogged Condenser & Weak Traffic Cooling',
-        beforeDesc:
-            'Built-up road dust and grime blocked airflow across the condenser fins, causing high system pressure and warm air whenever the vehicle slowed down.',
-        beforeItems: [
-            'Restricted airflow through front condenser core',
-            'Elevated high-side head pressure at idle',
-            'Weak cabin cooling during midday traffic'
-        ],
-        afterTitle: 'Cleared Condenser Fins & Steady Cold Airflow',
-        afterDesc:
-            'Fin-safe condenser cleaning removed trapped debris, checked fan performance, and restored normal operating pressures even while idling in heat.',
-        afterItems: [
-            'Full unobstructed airflow across condenser fins',
-            'Balanced high & low refrigerant pressures',
-            'Crisp cold air maintained in city driving'
-        ]
-    },
-    evaporator: {
-        beforeTitle: 'Corroded Evaporator Core, Leaks & Musty Odour',
-        beforeDesc:
-            'Moisture and trapped dust corroded the dashboard evaporator coil, causing repeated gas loss and stale, damp airflow from the cabin vents.',
-        beforeItems: [
-            'Gradual refrigerant leak inside dashboard housing',
-            'Unpleasant musty odour when A/C starts',
-            'Weak cooling performance on long drives'
-        ],
-        afterTitle: 'New Evaporator Installed & Fresh Cabin Airflow',
-        afterDesc:
-            'Dashboard housing cleaned, new evaporator and seals fitted, system vacuumed and recharged after holding steady leak-test pressure.',
-        afterItems: [
-            'Sealed cooling unit with verified pressure hold',
-            'Clean, odour-free cabin airflow',
-            'Dashboard refitted neatly without rattles'
-        ]
-    },
-    compressor: {
-        beforeTitle: 'Noisy Compressor Clutch & Low Compression',
-        beforeDesc:
-            'Worn bearing noise and poor compressor pumping failed to circulate refrigerant effectively, leaving vents lukewarm at idle.',
-        beforeItems: [
-            'Audible bearing or clutch engagement noise',
-            'Weak pressure differential on manifold gauges',
-            'Intermittent cooling drop-outs'
-        ],
-        afterTitle: 'Serviced Compressor Assembly & Optimal Pressures',
-        afterDesc:
-            'Compressor serviced with balanced oil levels, lines checked, and full refrigerant charge verified for quiet operation and steady cooling.',
-        afterItems: [
-            'Smooth, quiet clutch engagement',
-            'Healthy suction and discharge pressures',
-            'Consistent vent temperature under load'
-        ]
+  bookingDateInput.addEventListener('change', () => {
+    syncQuickDateButtons();
+    if (!bookingDateInput.value) return;
+    if (getDayOfWeek(bookingDateInput.value) === 0) {
+      setFieldError(
+        'booking-date-error',
+        bookingDateInput,
+        'The workshop is closed on Sundays. Please pick Monday–Saturday or tap "Next Open Day".'
+      );
+    } else {
+      clearFieldError('booking-date-error', bookingDateInput);
     }
-};
-
-const baTabs = document.querySelectorAll('.ba-tab');
-const baBeforeTitle = document.getElementById('baBeforeTitle');
-const baBeforeDesc = document.getElementById('baBeforeDesc');
-const baBeforeList = document.getElementById('baBeforeList');
-const baAfterTitle = document.getElementById('baAfterTitle');
-const baAfterDesc = document.getElementById('baAfterDesc');
-const baAfterList = document.getElementById('baAfterList');
-
-function renderBeforeAfterCase(key) {
-    const data = beforeAfterCases[key];
-    if (!data || !baBeforeTitle) return;
-
-    baBeforeTitle.textContent = data.beforeTitle;
-    baBeforeDesc.textContent = data.beforeDesc;
-    baBeforeList.innerHTML = data.beforeItems
-        .map((item) => `<li><i class="fas fa-xmark" aria-hidden="true"></i> ${item}</li>`)
-        .join('');
-
-    baAfterTitle.textContent = data.afterTitle;
-    baAfterDesc.textContent = data.afterDesc;
-    baAfterList.innerHTML = data.afterItems
-        .map((item) => `<li><i class="fas fa-check" aria-hidden="true"></i> ${item}</li>`)
-        .join('');
+  });
 }
 
-baTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-        baTabs.forEach((t) => {
-            const active = t === tab;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-        });
-        renderBeforeAfterCase(tab.dataset.baCase);
-    });
-});
-
-/* ==========================================================================
-   WORKSHOP GALLERY FILTERS & LIGHTBOX
-   ========================================================================== */
-const galleryFilters = document.querySelectorAll('.gallery-filter');
-const galleryCards = document.querySelectorAll('#workshopGallery .gallery-card');
-const lightbox = document.getElementById('galleryLightbox');
-
-galleryFilters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        galleryFilters.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-        });
-
-        galleryCards.forEach((card) => {
-            const hide = filter !== 'all' && card.dataset.category !== filter;
-            card.classList.toggle('is-hidden', hide);
-        });
-    });
-});
-
-let lastFocusedTrigger = null;
-
-function openLightbox(card) {
-    if (!lightbox) return;
-    lastFocusedTrigger = card;
-    const img = lightbox.querySelector('img');
-    const title = lightbox.querySelector('h3');
-    const desc = lightbox.querySelector('p');
-
-    const cardImg = card.querySelector('img');
-    img.src = cardImg?.currentSrc || cardImg?.src || '';
-    img.alt = cardImg?.alt || card.dataset.title;
-    title.textContent = card.dataset.title;
-    desc.textContent = card.dataset.description;
-
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lightbox-open');
-    lightbox.querySelector('.lightbox-close')?.focus();
+// Pre-select service from URL query (?service=...) when arriving from service detail pages
+const urlParams = new URLSearchParams(window.location.search);
+const preselectedService = urlParams.get('service');
+if (preselectedService && bookingForm) {
+  const match = Array.from(bookingForm.querySelectorAll('input[name="service"]')).find(
+    (radio) => radio.value.toLowerCase() === preselectedService.toLowerCase()
+  );
+  if (match) match.checked = true;
 }
 
-function closeLightbox() {
-    if (!lightbox || !lightbox.classList.contains('open')) return;
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lightbox-open');
-    lastFocusedTrigger?.focus();
-}
+// Symptom quick-tap chips
+symptomChips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    if (!bookingNoteInput) return;
+    const text = chip.dataset.symptom;
+    const currentLines = bookingNoteInput.value
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
 
-galleryCards.forEach((card) => {
-    card.addEventListener('click', () => openLightbox(card));
-    card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openLightbox(card);
-        }
-    });
+    const existingIdx = currentLines.findIndex((item) => item.toLowerCase() === text.toLowerCase());
+    if (existingIdx >= 0) {
+      currentLines.splice(existingIdx, 1);
+      chip.classList.remove('is-active');
+    } else {
+      currentLines.push(text);
+      chip.classList.add('is-active');
+    }
+    bookingNoteInput.value = currentLines.join(', ');
+  });
 });
 
-if (lightbox) {
-    lightbox.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-    });
+if (bookingForm) {
+  const nameInput = document.getElementById('booking-name');
+  const phoneInput = document.getElementById('booking-phone');
+  const vehicleInput = document.getElementById('booking-vehicle');
+
+  nameInput?.addEventListener('input', () => clearFieldError('booking-name-error', nameInput));
+  phoneInput?.addEventListener('input', () => clearFieldError('booking-phone-error', phoneInput));
+  vehicleInput?.addEventListener('input', () => clearFieldError('booking-vehicle-error', vehicleInput));
+  bookingForm.querySelectorAll('input[name="service"]').forEach((radio) => {
+    radio.addEventListener('change', () => clearFieldError('booking-service-error', null));
+  });
+
+  bookingForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (errorSummary) errorSummary.hidden = true;
+
+    const selectedService = bookingForm.querySelector('input[name="service"]:checked')?.value || '';
+    const selectedTime = bookingForm.querySelector('input[name="time"]:checked')?.value || 'No preference';
+    const nameVal = nameInput?.value.trim() || '';
+    const phoneVal = phoneInput?.value.trim() || '';
+    const vehicleVal = vehicleInput?.value.trim() || '';
+    const dateVal = bookingDateInput?.value || '';
+    const noteVal = bookingNoteInput?.value.trim() || 'Not specified';
+
+    const invalidTargets = [];
+
+    if (!selectedService) {
+      setFieldError('booking-service-error', null, 'Please select a service.');
+      invalidTargets.push(bookingForm.querySelector('input[name="service"]'));
+    } else {
+      clearFieldError('booking-service-error', null);
+    }
+
+    if (nameVal.length < 2) {
+      setFieldError('booking-name-error', nameInput, 'Please enter your name.');
+      invalidTargets.push(nameInput);
+    } else {
+      clearFieldError('booking-name-error', nameInput);
+    }
+
+    const cleanedPhone = phoneVal.replace(/[\s\-().]/g, '');
+    if (!/^\+?\d{9,15}$/.test(cleanedPhone)) {
+      setFieldError('booking-phone-error', phoneInput, 'Enter a valid phone number (e.g. 077 123 4567).');
+      invalidTargets.push(phoneInput);
+    } else {
+      clearFieldError('booking-phone-error', phoneInput);
+    }
+
+    if (vehicleVal.length < 2) {
+      setFieldError('booking-vehicle-error', vehicleInput, 'Enter your vehicle make & model (e.g. Toyota Aqua).');
+      invalidTargets.push(vehicleInput);
+    } else {
+      clearFieldError('booking-vehicle-error', vehicleInput);
+    }
+
+    if (!dateVal) {
+      setFieldError('booking-date-error', bookingDateInput, 'Please choose a preferred date.');
+      invalidTargets.push(bookingDateInput);
+    } else if (getDayOfWeek(dateVal) === 0) {
+      setFieldError(
+        'booking-date-error',
+        bookingDateInput,
+        'The workshop is closed on Sundays. Please pick Monday–Saturday.'
+      );
+      invalidTargets.push(bookingDateInput);
+    } else {
+      clearFieldError('booking-date-error', bookingDateInput);
+    }
+
+    if (invalidTargets.length > 0) {
+      if (errorSummary) {
+        errorSummary.textContent = `Please complete ${invalidTargets.length} required field${invalidTargets.length > 1 ? 's' : ''} highlighted below.`;
+        errorSummary.hidden = false;
+      }
+      invalidTargets[0]?.focus();
+      return;
+    }
+
+    const formattedDate = new Intl.DateTimeFormat('en-LK', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(`${dateVal}T00:00:00`));
+
+    const message = [
+      'Hello New Auto Air Condition,',
+      '',
+      '*Workshop Booking Inquiry*',
+      `Service: ${selectedService}`,
+      `Name: ${nameVal}`,
+      `Phone: ${phoneVal}`,
+      `Vehicle: ${vehicleVal}`,
+      `Preferred Date: ${formattedDate}`,
+      `Preferred Time: ${selectedTime}`,
+      `A/C Concern: ${noteVal}`,
+      '',
+      'Please let me know if this time is available.',
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener');
+
+    if (previewText) previewText.textContent = message;
+    if (waDirectLink) waDirectLink.href = whatsappUrl;
+    if (bookingConfirmation) {
+      bookingForm.hidden = true;
+      bookingConfirmation.hidden = false;
+    }
+  });
+}
+
+if (copyBtn && previewText) {
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(previewText.textContent);
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Message';
+      }, 2200);
+    } catch {
+      copyBtn.textContent = 'Copy above text';
+    }
+  });
+}
+
+if (editBtn && bookingForm && bookingConfirmation) {
+  editBtn.addEventListener('click', () => {
+    bookingConfirmation.hidden = true;
+    bookingForm.hidden = false;
+  });
 }
 
 /* ==========================================================================
    FAQ ACCORDION
    ========================================================================== */
 document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-        const expanded = trigger.getAttribute('aria-expanded') === 'true';
-        const panel = trigger.nextElementSibling;
-        trigger.setAttribute('aria-expanded', String(!expanded));
-        if (panel) panel.hidden = expanded;
-    });
+  trigger.addEventListener('click', () => {
+    const expanded = trigger.getAttribute('aria-expanded') === 'true';
+    const panel = trigger.nextElementSibling;
+    trigger.setAttribute('aria-expanded', String(!expanded));
+    if (panel) panel.hidden = expanded;
+  });
 });
 
 /* ==========================================================================
-   GLOBAL ESCAPE KEY HANDLER
+   WORKSHOP IMAGE GALLERY FILTERS & LIGHTBOX
    ========================================================================== */
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeLightbox();
-        setMobileMenuState(false);
+const galleryFilterButtons = document.querySelectorAll('.gallery-filter');
+const galleryCards = Array.from(document.querySelectorAll('#gallery-grid .gallery-card'));
+const lightbox = document.getElementById('gallery-lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxTitle = document.getElementById('lightbox-title');
+const lightboxDesc = document.getElementById('lightbox-desc');
+const lightboxCount = document.getElementById('lightbox-count');
+const lightboxClose = document.getElementById('lightbox-close');
+const lightboxPrev = document.getElementById('lightbox-prev');
+const lightboxNext = document.getElementById('lightbox-next');
+
+let activeGalleryList = galleryCards;
+let activeIndex = 0;
+let lastGalleryTrigger = null;
+
+galleryFilterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    galleryFilterButtons.forEach((b) => {
+      const selected = b === btn;
+      b.classList.toggle('is-active', selected);
+      b.setAttribute('aria-selected', String(selected));
+    });
+    galleryCards.forEach((card) => {
+      const hide = filter !== 'all' && card.dataset.category !== filter;
+      card.classList.toggle('is-hidden', hide);
+    });
+  });
+});
+
+function renderLightboxAt(index) {
+  if (!activeGalleryList.length || !lightboxImg) return;
+  activeIndex = (index + activeGalleryList.length) % activeGalleryList.length;
+  const card = activeGalleryList[activeIndex];
+  const img = card.querySelector('img');
+  lightboxImg.src = img?.currentSrc || img?.src || '';
+  lightboxImg.alt = img?.alt || card.dataset.title || '';
+  if (lightboxTitle) lightboxTitle.textContent = card.dataset.title || '';
+  if (lightboxDesc) lightboxDesc.textContent = card.dataset.desc || '';
+  if (lightboxCount) lightboxCount.textContent = `${activeIndex + 1} / ${activeGalleryList.length}`;
+}
+
+function openGalleryLightbox(card) {
+  if (!lightbox) return;
+  lastGalleryTrigger = card;
+  activeGalleryList = galleryCards.filter((c) => !c.classList.contains('is-hidden'));
+  const startIdx = Math.max(0, activeGalleryList.indexOf(card));
+  renderLightboxAt(startIdx);
+  lightbox.hidden = false;
+  document.body.style.overflow = 'hidden';
+  lightboxClose?.focus();
+}
+
+function closeGalleryLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  document.body.style.overflow = '';
+  lastGalleryTrigger?.focus();
+}
+
+galleryCards.forEach((card) => {
+  card.addEventListener('click', () => openGalleryLightbox(card));
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openGalleryLightbox(card);
     }
+  });
 });
 
-/* ==========================================================================
-   SERVICE INQUIRY FORM VALIDATION & SUBMISSION
-   ========================================================================== */
-const contactForm = document.getElementById('contactForm');
-const formErrorBanner = document.getElementById('formErrorBanner');
-const formSuccessState = document.getElementById('formSuccessState');
-const inquiryPreview = document.getElementById('inquiryPreview');
-const reopenWhatsAppBtn = document.getElementById('reopenWhatsAppBtn');
-const sendEmailFallbackBtn = document.getElementById('sendEmailFallbackBtn');
-const copyInquiryBtn = document.getElementById('copyInquiryBtn');
-const resetInquiryBtn = document.getElementById('resetInquiryBtn');
+lightboxClose?.addEventListener('click', closeGalleryLightbox);
+lightboxPrev?.addEventListener('click', () => renderLightboxAt(activeIndex - 1));
+lightboxNext?.addEventListener('click', () => renderLightboxAt(activeIndex + 1));
+lightbox?.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeGalleryLightbox();
+});
 
-function setFieldError(field, message) {
-    if (!field) return;
-    field.setAttribute('aria-invalid', 'true');
-    const errorEl = document.getElementById(`${field.id}Error`);
-    if (errorEl) errorEl.textContent = message;
-}
-
-function clearFieldError(field) {
-    if (!field) return;
-    field.removeAttribute('aria-invalid');
-    const errorEl = document.getElementById(`${field.id}Error`);
-    if (errorEl) errorEl.textContent = '';
-}
-
-function validatePhone(value) {
-    const cleaned = value.replace(/[\s\-().]/g, '');
-    return /^\+?\d{9,15}$/.test(cleaned);
-}
-
-if (contactForm) {
-    const fields = contactForm.querySelectorAll('input, select, textarea');
-    fields.forEach((field) => {
-        field.addEventListener('input', () => {
-            clearFieldError(field);
-            if (formErrorBanner) formErrorBanner.hidden = true;
-        });
-        field.addEventListener('change', () => {
-            clearFieldError(field);
-            if (formErrorBanner) formErrorBanner.hidden = true;
-        });
-    });
-
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const nameEl = document.getElementById('customerName');
-        const phoneEl = document.getElementById('customerPhone');
-        const makeEl = document.getElementById('vehicleMake');
-        const modelEl = document.getElementById('vehicleModel');
-        const yearEl = document.getElementById('vehicleYear');
-        const serviceEl = document.getElementById('serviceType');
-        const issueEl = document.getElementById('acIssue');
-
-        const errors = [];
-        fields.forEach(clearFieldError);
-
-        if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
-            setFieldError(nameEl, 'Please enter your name.');
-            errors.push(nameEl);
-        }
-
-        if (!validatePhone(phoneEl.value.trim())) {
-            setFieldError(phoneEl, 'Enter a valid phone number (e.g. 077 123 4567).');
-            errors.push(phoneEl);
-        }
-
-        if (!makeEl.value.trim()) {
-            setFieldError(makeEl, 'Please enter your vehicle make (e.g. Toyota).');
-            errors.push(makeEl);
-        }
-
-        if (!modelEl.value.trim()) {
-            setFieldError(modelEl, 'Please enter your vehicle model (e.g. Aqua).');
-            errors.push(modelEl);
-        }
-
-        const yearVal = yearEl.value.trim();
-        if (yearVal) {
-            const yearNum = Number(yearVal);
-            if (!Number.isInteger(yearNum) || yearNum < 1975 || yearNum > 2027) {
-                setFieldError(yearEl, 'Enter a year between 1975 and 2027.');
-                errors.push(yearEl);
-            }
-        }
-
-        if (!serviceEl.value) {
-            setFieldError(serviceEl, 'Please select a service.');
-            errors.push(serviceEl);
-        }
-
-        if (!issueEl.value.trim() || issueEl.value.trim().length < 6) {
-            setFieldError(issueEl, 'Briefly describe the A/C issue (at least 6 characters).');
-            errors.push(issueEl);
-        }
-
-        if (errors.length > 0) {
-            if (formErrorBanner) {
-                formErrorBanner.textContent = `Please check the ${errors.length} highlighted field${errors.length > 1 ? 's' : ''} below before sending.`;
-                formErrorBanner.hidden = false;
-            }
-            errors[0].focus();
-            return;
-        }
-
-        const vehicleLine = [yearVal, makeEl.value.trim(), modelEl.value.trim()].filter(Boolean).join(' ');
-        const formattedMessage = [
-            'Hello New Auto Air Condition,',
-            '',
-            '*Vehicle A/C Service Inquiry*',
-            `Name: ${nameEl.value.trim()}`,
-            `Phone: ${phoneEl.value.trim()}`,
-            `Vehicle: ${vehicleLine}`,
-            `Service Required: ${serviceEl.value}`,
-            `Issue: ${issueEl.value.trim()}`
-        ].join('\n');
-
-        const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
-        const emailSubject = `Vehicle A/C Inquiry - ${vehicleLine}`;
-        const mailtoURL = `mailto:${WORKSHOP_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(formattedMessage)}`;
-
-        window.open(whatsappURL, '_blank', 'noopener,noreferrer');
-
-        if (inquiryPreview) inquiryPreview.textContent = formattedMessage;
-        if (reopenWhatsAppBtn) reopenWhatsAppBtn.href = whatsappURL;
-        if (sendEmailFallbackBtn) sendEmailFallbackBtn.href = mailtoURL;
-
-        contactForm.hidden = true;
-        if (formSuccessState) formSuccessState.hidden = false;
-    });
-}
-
-if (copyInquiryBtn && inquiryPreview) {
-    copyInquiryBtn.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(inquiryPreview.textContent);
-            copyInquiryBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied';
-            setTimeout(() => {
-                copyInquiryBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy Details';
-            }, 2200);
-        } catch {
-            copyInquiryBtn.textContent = 'Copy manually above';
-        }
-    });
-}
-
-if (resetInquiryBtn && contactForm && formSuccessState) {
-    resetInquiryBtn.addEventListener('click', () => {
-        contactForm.reset();
-        contactForm.querySelectorAll('input, select, textarea').forEach(clearFieldError);
-        if (formErrorBanner) formErrorBanner.hidden = true;
-        formSuccessState.hidden = true;
-        contactForm.hidden = false;
-    });
-}
-
-/* ==========================================================================
-   INIT
-   ========================================================================== */
-const yearEl = document.getElementById('currentYear');
-if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-updateWorkshopStatus();
-setInterval(updateWorkshopStatus, 60000);
-onScrollUpdate();
+document.addEventListener('keydown', (event) => {
+  if (!lightbox || lightbox.hidden) return;
+  if (event.key === 'Escape') closeGalleryLightbox();
+  if (event.key === 'ArrowLeft') renderLightboxAt(activeIndex - 1);
+  if (event.key === 'ArrowRight') renderLightboxAt(activeIndex + 1);
+});
