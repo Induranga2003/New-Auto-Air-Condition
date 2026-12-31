@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08111f">
+  <title>Admin Console | New Auto Air Condition</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <!-- Toast notification stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global loading screen while checking auth -->
+  <div class="auth-boot" id="auth-boot">
+    <div class="boot-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Verifying administrator session…</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       LOGIN SCREEN (Shown when unauthenticated)
+       ====================================================================== -->
+  <section class="auth-screen" id="auth-screen" hidden>
+    <div class="auth-split">
+      <div class="auth-brand-panel">
+        <div class="auth-brand-top">
+          <div class="admin-brand-mark">
+            <img src="../assets/logo.png" alt="New Auto Air Condition" width="150" height="48">
+          </div>
+          <span class="badge-silver">CMS v1.0</span>
+        </div>
+        <div class="auth-brand-copy">
+          <p class="eyebrow-silver">Content Management System</p>
+          <h1>Precision control for your live workshop website.</h1>
+          <p>Update opening hours, Poya closures, services, workshop photography, promotional notices, and SEO metadata directly from one secure console.</p>
+        </div>
+        <div class="auth-brand-meta">
+          <div>
+            <span>Location</span>
+            <strong>313/42, Walawwatta, Gampaha</strong>
+          </div>
+          <div>
+            <span>Live Domain</span>
+            <a href="../" target="_blank" rel="noopener">newautoac.lk &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <div class="auth-form-box">
+          <div class="auth-form-header">
+            <p class="eyebrow-navy">Administrator Access</p>
+            <h2>Sign in to Admin Console</h2>
+            <p>Authorized workshop administrators only. Public registration is disabled.</p>
+          </div>
+
+          <div class="alert-box alert-error" id="config-warning" hidden>
+            <strong>Supabase not configured.</strong>
+            <span>Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in your environment variables (see <code>.env.example</code> and deployment docs).</span>
+          </div>
+
+          <div class="alert-box alert-error" id="login-error" role="alert" hidden></div>
+
+          <form class="admin-form" id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Administrator Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="admin@newautoac.lk" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="password-wrap">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <button type="button" class="btn-icon-text" id="toggle-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+              <span>Sign In</span>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <a href="../" class="link-muted">&larr; Return to public website</a>
+            <span class="auth-security-note">Protected by Supabase Auth &amp; RLS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       AUTHENTICATED ADMIN SHELL
+       ====================================================================== -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-header">
+        <a href="../" target="_blank" rel="noopener" class="sidebar-logo" title="View public website">
+          <img src="../assets/logo.png" alt="New Auto Air Condition" width="136" height="44">
+        </a>
+        <span class="sidebar-role-tag">CMS</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-section="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-section="media">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></svg>
+          <span>Photo &amp; Gallery</span>
+        </button>
+        <button type="button" class="nav-item" data-section="business">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7V3H2v18h20V7zM6 19H4v-2h2zm0-4H4v-2h2zm0-4H4V9h2zm0-4H4V5h2zm4 12H8v-2h2zm0-4H8v-2h2zm0-4H8V9h2zm0-4H8V5h2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8zm-2-8h-2v2h2zm0 4h-2v2h2z"/></svg>
+          <span>Business Info</span>
+        </button>
+        <button type="button" class="nav-item" data-section="hours">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2M12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8m.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span>Opening Hours</span>
+        </button>
+        <button type="button" class="nav-item" data-section="services">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4"/></svg>
+          <span>Services</span>
+        </button>
+        <button type="button" class="nav-item" data-section="homepage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Homepage &amp; Notices</span>
+        </button>
+        <button type="button" class="nav-item" data-section="seo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
+          <span>SEO &amp; Open Graph</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div class="admin-avatar" id="admin-avatar">NA</div>
+          <div class="admin-profile-text">
+            <strong id="admin-name">Administrator</strong>
+            <small id="admin-email">—</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-nav-btn" id="mobile-nav-btn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbar-title">Dashboard Overview</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">Live status and summary for New Auto Air Condition</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-status-pill" id="topbar-status-pill">
+            <span class="status-dot"></span>
+            <span id="topbar-status-text">Checking status…</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="refresh-data-btn" title="Reload all data from Supabase">Refresh</button>
+          <a href="../" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Live Site &nearr;</a>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-content">
+        <!-- ================================================================
+             1. OVERVIEW PANEL
+             ================================================================ -->
+        <section class="panel is-active" id="panel-overview" data-panel="overview">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-label">Total Uploaded Images</div>
+              <div class="stat-value" id="stat-images">0</div>
+              <div class="stat-meta" id="stat-images-meta">0 published in gallery</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">Total Services</div>
+              <div class="stat-value" id="stat-services">0</div>
+              <div class="stat-meta" id="stat-services-meta">0 visible on site</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">Current Opening Status</div>
+              <div class="stat-value stat-value-sm" id="stat-open-status">—</div>
+              <div class="stat-meta" id="stat-open-detail">Sri Lanka time (Asia/Colombo)</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">Active Announcements</div>
+              <div class="stat-value" id="stat-announcements">0</div>
+              <div class="stat-meta" id="stat-announcements-meta">Promos &amp; closure notices</div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Business Information Overview</h2>
+                  <p>Currently published workshop details on newautoac.lk</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="business">Edit Info</button>
+              </div>
+              <dl class="overview-dl" id="overview-business-dl">
+                <div><dt>Business Name</dt><dd id="ov-name">—</dd></div>
+                <div><dt>Primary Phone</dt><dd id="ov-phone">—</dd></div>
+                <div><dt>WhatsApp</dt><dd id="ov-whatsapp">—</dd></div>
+                <div><dt>Address</dt><dd id="ov-address">—</dd></div>
+                <div><dt>Opening Hours</dt><dd id="ov-hours">—</dd></div>
+                <div><dt>Email</dt><dd id="ov-email">—</dd></div>
+              </dl>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Quick Management Actions</h2>
+                  <p>Jump straight to common updates</p>
+                </div>
+              </div>
+              <div class="quick-actions-grid">
+                <button type="button" class="quick-action-tile" data-goto="media">
+                  <strong>Upload Workshop Photos</strong>
+                  <span>Add &amp; optimize gallery or banner images</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-goto="services">
+                  <strong>Manage Services</strong>
+                  <span>Add, price, hide or edit service items</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-goto="hours">
+                  <strong>Hours &amp; Poya Closures</strong>
+                  <span>Set daily times or temporary closure</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-goto="homepage">
+                  <strong>Promos &amp; Hero Banner</strong>
+                  <span>Update headline, CTA or notice banner</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-goto="seo">
+                  <strong>SEO &amp; Open Graph</strong>
+                  <span>Edit page titles, meta &amp; share image</span>
+                </button>
+                <a class="quick-action-tile" href="../" target="_blank" rel="noopener">
+                  <strong>Inspect Live Website &nearr;</strong>
+                  <span>Verify updates on public pages</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recently Updated Content</h2>
+                <p>Latest changes saved across your CMS database</p>
+              </div>
+            </div>
+            <div class="activity-list" id="recent-activity-list">
+              <p class="empty-muted">Loading recent activity…</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             2. PHOTO & GALLERY MANAGEMENT
+             ================================================================ -->
+        <section class="panel" id="panel-media" data-panel="media" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Upload &amp; Optimize Images</h2>
+                <p>Select multiple images (JPG, PNG, WebP, AVIF). Images are automatically resized &amp; compressed for fast website performance before publishing.</p>
+              </div>
+            </div>
+
+            <div class="dropzone" id="media-dropzone" tabindex="0" role="button" aria-label="Select or drop images to upload">
+              <input type="file" id="media-file-input" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+              <div class="dropzone-inner">
+                <strong>Drop workshop photos here, or click to browse</strong>
+                <span>Supports multiple files · Max 15 MB raw · Auto-optimized to WebP/JPEG (&le; 1800px, &le; 5 MB)</span>
+              </div>
+            </div>
+
+            <!-- Upload Staging Queue -->
+            <div class="upload-queue" id="upload-queue" hidden>
+              <div class="queue-toolbar">
+                <div>
+                  <strong id="queue-count-label">0 files ready to publish</strong>
+                  <span class="muted-text" id="queue-savings-label"></span>
+                </div>
+                <div class="queue-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="clear-queue-btn">Clear Queue</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="publish-queue-btn">Upload &amp; Publish All</button>
+                </div>
+              </div>
+              <div class="upload-progress-wrap" id="batch-progress-wrap" hidden>
+                <div class="progress-bar"><div class="progress-fill" id="batch-progress-fill" style="width:0%"></div></div>
+                <span class="progress-text" id="batch-progress-text">0%</span>
+              </div>
+              <div class="queue-grid" id="queue-grid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header card-header-wrap">
+              <div>
+                <h2>Media Library</h2>
+                <p>Manage gallery photos, homepage banners, service images, and Open Graph images.</p>
+              </div>
+              <div class="filter-bar" id="media-filter-tabs">
+                <button type="button" class="filter-tab is-active" data-media-filter="all">All</button>
+                <button type="button" class="filter-tab" data-media-filter="gallery">Gallery</button>
+                <button type="button" class="filter-tab" data-media-filter="banner">Banners</button>
+                <button type="button" class="filter-tab" data-media-filter="service">Services</button>
+                <button type="button" class="filter-tab" data-media-filter="feature">Feature</button>
+                <button type="button" class="filter-tab" data-media-filter="og">Open Graph</button>
+              </div>
+            </div>
+
+            <div class="media-grid" id="media-library-grid">
+              <p class="empty-muted">Loading media library…</p>
+            </div>
+            <input type="file" id="replace-image-input" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             3. BUSINESS INFORMATION MANAGEMENT
+             ================================================================ -->
+        <section class="panel" id="panel-business" data-panel="business" hidden>
+          <form class="card admin-form" id="business-form">
+            <div class="card-header">
+              <div>
+                <h2>Business Information &amp; Contact Details</h2>
+                <p>Changes update your header, footer, WhatsApp booking links, Google Maps links, and contact page live.</p>
+              </div>
+              <button type="submit" class="btn btn-primary" id="save-business-btn">Save Business Info</button>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="biz-name">Business Name *</label>
+                <input id="biz-name" name="business_name" type="text" required>
+              </div>
+              <div class="field">
+                <label for="biz-years">Years Experience Label</label>
+                <input id="biz-years" name="years_experience" type="text" placeholder="30+">
+              </div>
+              <div class="field field-full">
+                <label for="biz-tagline">Header / Hero Tagline</label>
+                <input id="biz-tagline" name="tagline" type="text">
+              </div>
+              <div class="field field-full">
+                <label for="biz-description">Business Description *</label>
+                <textarea id="biz-description" name="description" rows="3" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="biz-phone1">Primary Phone Number *</label>
+                <input id="biz-phone1" name="phone_primary" type="text" placeholder="077 663 5799" required>
+              </div>
+              <div class="field">
+                <label for="biz-phone2">Secondary Phone Number</label>
+                <input id="biz-phone2" name="phone_secondary" type="text" placeholder="033 222 8492">
+              </div>
+              <div class="field">
+                <label for="biz-whatsapp">WhatsApp Number (international digits, no +) *</label>
+                <input id="biz-whatsapp" name="whatsapp_number" type="text" placeholder="94776635799" required>
+              </div>
+              <div class="field">
+                <label for="biz-email">Contact Email</label>
+                <input id="biz-email" name="email" type="email" placeholder="newautoaircondition@gmail.com">
+              </div>
+
+              <div class="field">
+                <label for="biz-address">Street Address *</label>
+                <input id="biz-address" name="address_line" type="text" required>
+              </div>
+              <div class="field">
+                <label for="biz-city">City &amp; Country</label>
+                <div class="input-pair">
+                  <input id="biz-city" name="city" type="text" placeholder="Gampaha" required>
+                  <input id="biz-country" name="country" type="text" placeholder="Sri Lanka" required>
+                </div>
+              </div>
+              <div class="field field-full">
+                <label for="biz-areas">Service Areas (comma separated)</label>
+                <input id="biz-areas" name="service_areas" type="text">
+              </div>
+
+              <div class="field field-full">
+                <label for="biz-maps-url">Google Maps Directions URL</label>
+                <input id="biz-maps-url" name="google_maps_url" type="url">
+              </div>
+              <div class="field field-full">
+                <label for="biz-maps-embed">Google Maps Embed URL (iframe src)</label>
+                <input id="biz-maps-embed" name="google_maps_embed_url" type="url">
+              </div>
+              <div class="field">
+                <label for="biz-facebook">Facebook Page URL</label>
+                <input id="biz-facebook" name="facebook_url" type="url">
+              </div>
+              <div class="field">
+                <label for="biz-reviews">Google Reviews URL</label>
+                <input id="biz-reviews" name="google_reviews_url" type="url">
+              </div>
+              <div class="field field-full">
+                <label for="biz-website">Website Canonical URL</label>
+                <input id="biz-website" name="website_url" type="url">
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ================================================================
+             4. OPENING HOURS & CLOSURES MANAGEMENT
+             ================================================================ -->
+        <section class="panel" id="panel-hours" data-panel="hours" hidden>
+          <div class="hours-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Weekly Opening Hours</h2>
+                  <p>Enable or disable working days and set daily opening and closing times.</p>
+                </div>
+                <div class="header-btn-group">
+                  <button type="button" class="btn btn-secondary btn-sm" id="apply-standard-hours-btn">Apply Mon–Sat 8:30–5:00</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="save-hours-btn">Save Schedule</button>
+                </div>
+              </div>
+
+              <div class="hours-table-wrap">
+                <table class="data-table" id="hours-table">
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>Status</th>
+                      <th>Opens</th>
+                      <th>Closes</th>
+                      <th>Day Note</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hours-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="hours-side-col">
+              <form class="card admin-form" id="closures-form">
+                <div class="card-header">
+                  <div>
+                    <h2>Closures &amp; Holiday Rules</h2>
+                    <p>Configure Sundays, Poya days, and temporary closure banners.</p>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm" id="save-closures-btn">Save Rules</button>
+                </div>
+
+                <div class="live-preview-box">
+                  <span class="preview-tag">Live Website Preview</span>
+                  <strong id="hours-live-status-preview">—</strong>
+                  <p id="hours-live-summary-preview">—</p>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <strong>Closed on Sundays</strong>
+                    <small>Automatically marks Sunday closed &amp; blocks today/Sunday quick booking</small>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="cfg-closed-sundays"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <strong>Closed on Poya Days</strong>
+                    <small>Displays Poya closure notice in site hours</small>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="cfg-closed-poya"><span class="slider"></span></label>
+                </div>
+
+                <div class="field">
+                  <label for="cfg-next-poya">Next Poya Day Date (optional — marks closed on that date)</label>
+                  <input id="cfg-next-poya" type="date">
+                </div>
+                <div class="field">
+                  <label for="cfg-poya-notice">Poya Notice Text</label>
+                  <input id="cfg-poya-notice" type="text" placeholder="Closed on Poya Days">
+                </div>
+
+                <hr class="divider">
+
+                <div class="toggle-row toggle-row-alert">
+                  <div>
+                    <strong>Temporary Business Closure Notice</strong>
+                    <small>Shows a prominent closure notice banner across the public website</small>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="cfg-temp-closed"><span class="slider"></span></label>
+                </div>
+
+                <div class="field">
+                  <label for="cfg-temp-title">Closure Notice Title</label>
+                  <input id="cfg-temp-title" type="text" placeholder="e.g. Closed for Sinhala &amp; Tamil New Year">
+                </div>
+                <div class="field">
+                  <label for="cfg-temp-message">Closure Notice Message</label>
+                  <textarea id="cfg-temp-message" rows="2" placeholder="Workshop closed on April 13–15. Reopening April 16 at 8:30 AM."></textarea>
+                </div>
+                <div class="field">
+                  <label for="cfg-temp-until">Reopening / Closure End Date</label>
+                  <input id="cfg-temp-until" type="date">
+                </div>
+                <div class="field">
+                  <label for="cfg-hours-override">Custom Summary Override (optional)</label>
+                  <input id="cfg-hours-override" type="text" placeholder="Leave blank to auto-generate from weekly schedule">
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. SERVICES MANAGEMENT
+             ================================================================ -->
+        <section class="panel" id="panel-services" data-panel="services" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Workshop Services</h2>
+                <p>Add, edit, price, reorder, show/hide, or remove services shown on the live website.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="add-service-btn">+ Add Service</button>
+            </div>
+
+            <div class="services-admin-list" id="services-admin-list">
+              <p class="empty-muted">Loading services…</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             6. HOMEPAGE CONTENT & ANNOUNCEMENTS
+             ================================================================ -->
+        <section class="panel" id="panel-homepage" data-panel="homepage" hidden>
+          <div class="homepage-grid">
+            <form class="card admin-form" id="homepage-form">
+              <div class="card-header">
+                <div>
+                  <h2>Homepage Sections &amp; Hero Banner</h2>
+                  <p>Edit headings, descriptions, banners, and call-to-action buttons on the homepage.</p>
+                </div>
+                <button type="submit" class="btn btn-primary" id="save-homepage-btn">Save Homepage</button>
+              </div>
+
+              <h3 class="form-section-title">Hero Section &amp; Banner</h3>
+              <div class="form-grid-2">
+                <div class="field field-full">
+                  <label for="hp-hero-eyebrow">Hero Eyebrow</label>
+                  <input id="hp-hero-eyebrow" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="hp-hero-heading">Hero Heading (Main)</label>
+                  <input id="hp-hero-heading" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="hp-hero-accent">Hero Heading Accent</label>
+                  <input id="hp-hero-accent" type="text">
+                </div>
+                <div class="field field-full">
+                  <label for="hp-hero-desc">Hero Description</label>
+                  <textarea id="hp-hero-desc" rows="3" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="hp-cta1-label">Primary Button Label</label>
+                  <input id="hp-cta1-label" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-cta1-href">Primary Button Link</label>
+                  <input id="hp-cta1-href" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-cta2-label">Secondary Button Label</label>
+                  <input id="hp-cta2-label" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-cta2-href">Secondary Button Link</label>
+                  <input id="hp-cta2-href" type="text">
+                </div>
+                <div class="field field-full">
+                  <label>Hero Banner Image</label>
+                  <div class="image-picker-row">
+                    <img id="hp-hero-preview" class="thumb-preview-lg" src="" alt="Hero banner preview">
+                    <div class="image-picker-controls">
+                      <input id="hp-hero-banner-url" type="text" placeholder="Banner image URL">
+                      <input id="hp-hero-banner-alt" type="text" placeholder="Banner image alt text">
+                      <div class="picker-btns">
+                        <label class="btn btn-secondary btn-sm">
+                          Upload New Banner
+                          <input type="file" id="hp-hero-upload" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                        </label>
+                        <button type="button" class="btn btn-secondary btn-sm" id="hp-pick-banner-btn">Choose from Media Library</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="form-section-title">About &amp; Services Section Copy</h3>
+              <div class="form-grid-2">
+                <div class="field field-full">
+                  <label for="hp-about-heading">About Heading</label>
+                  <input id="hp-about-heading" type="text">
+                </div>
+                <div class="field field-full">
+                  <label for="hp-about-desc">About Description</label>
+                  <textarea id="hp-about-desc" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label for="hp-services-heading">Services Section Heading</label>
+                  <input id="hp-services-heading" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-services-desc">Services Section Subtitle</label>
+                  <input id="hp-services-desc" type="text">
+                </div>
+              </div>
+
+              <h3 class="form-section-title">Approach / Feature &amp; Service Area</h3>
+              <div class="form-grid-2">
+                <div class="field field-full">
+                  <label for="hp-feature-heading">Feature Heading</label>
+                  <input id="hp-feature-heading" type="text">
+                </div>
+                <div class="field field-full">
+                  <label for="hp-feature-desc">Feature Description</label>
+                  <textarea id="hp-feature-desc" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label for="hp-feature-image-url">Feature Image URL</label>
+                  <input id="hp-feature-image-url" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-feature-caption">Feature Image Caption</label>
+                  <input id="hp-feature-caption" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-gallery-heading">Gallery Section Heading</label>
+                  <input id="hp-gallery-heading" type="text">
+                </div>
+                <div class="field">
+                  <label for="hp-area-heading">Service Area Heading</label>
+                  <input id="hp-area-heading" type="text">
+                </div>
+                <div class="field field-full">
+                  <label for="hp-area-desc">Service Area Description</label>
+                  <textarea id="hp-area-desc" rows="2"></textarea>
+                </div>
+              </div>
+            </form>
+
+            <!-- Promotional & Holiday Announcements -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Promotional &amp; Holiday Announcements</h2>
+                  <p>Publish special offers, Poya notices, or holiday announcements shown on the live website.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="add-announcement-btn">+ New Announcement</button>
+              </div>
+              <div class="announcements-list" id="announcements-list">
+                <p class="empty-muted">No announcements yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             7. SEO & OPEN GRAPH MANAGEMENT
+             ================================================================ -->
+        <section class="panel" id="panel-seo" data-panel="seo" hidden>
+          <form class="card admin-form" id="seo-form">
+            <div class="card-header">
+              <div>
+                <h2>Global SEO &amp; Open Graph</h2>
+                <p>Manage search engine titles, meta descriptions, keywords, and social sharing images.</p>
+              </div>
+              <button type="submit" class="btn btn-primary" id="save-seo-btn">Save SEO Settings</button>
+            </div>
+
+            <div class="seo-grid">
+              <div class="seo-fields">
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="seo-title">Homepage Title *</label>
+                    <span class="char-count" id="seo-title-count">0 / 60</span>
+                  </div>
+                  <input id="seo-title" type="text" required>
+                </div>
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="seo-description">Meta Description *</label>
+                    <span class="char-count" id="seo-desc-count">0 / 160</span>
+                  </div>
+                  <textarea id="seo-description" rows="3" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="seo-keywords">SEO Keywords (comma separated)</label>
+                  <textarea id="seo-keywords" rows="2"></textarea>
+                </div>
+                <div class="field">
+                  <label for="seo-og-url">Open Graph Image URL</label>
+                  <div class="input-with-btn">
+                    <input id="seo-og-url" type="text">
+                    <label class="btn btn-secondary btn-sm">
+                      Upload OG Image
+                      <input type="file" id="seo-og-upload" accept="image/jpeg,image/png,image/webp" hidden>
+                    </label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="seo-pick-og-btn">Pick Media</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="seo-previews">
+                <div class="serp-preview">
+                  <span class="preview-tag">Google Search Preview</span>
+                  <div class="serp-url">https://newautoac.lk</div>
+                  <div class="serp-title" id="serp-preview-title">New Auto Air Condition</div>
+                  <div class="serp-desc" id="serp-preview-desc">—</div>
+                </div>
+                <div class="og-preview">
+                  <span class="preview-tag">Social Share (Open Graph) Preview</span>
+                  <img id="og-preview-img" src="" alt="Open Graph preview">
+                  <div class="og-preview-body">
+                    <small>NEWAAUTOAC.LK</small>
+                    <strong id="og-preview-title">New Auto Air Condition</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Image Alt Text Manager</h2>
+                <p>Ensure every published gallery image has descriptive, SEO-friendly alt text.</p>
+              </div>
+            </div>
+            <div class="alt-audit-list" id="alt-audit-list">
+              <p class="empty-muted">Loading images…</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODALS
+       ====================================================================== -->
+  <!-- Service Modal -->
+  <div class="modal-backdrop" id="service-modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="service-modal-title">Add Service</h3>
+        <button type="button" class="modal-close" data-close-modal="service-modal" aria-label="Close">&times;</button>
+      </div>
+      <form class="admin-form modal-body" id="service-form">
+        <input type="hidden" id="svc-id">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="svc-title">Service Title *</label>
+            <input id="svc-title" type="text" required>
+          </div>
+          <div class="field">
+            <label for="svc-slug">URL Slug *</label>
+            <input id="svc-slug" type="text" placeholder="e.g. hybrid-ac-repair" required>
+          </div>
+          <div class="field field-full">
+            <label for="svc-short-desc">Short Description (shown on homepage list) *</label>
+            <input id="svc-short-desc" type="text" required>
+          </div>
+          <div class="field field-full">
+            <label for="svc-full-desc">Full Description</label>
+            <textarea id="svc-full-desc" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="svc-price-amount">Price (LKR numeric, optional)</label>
+            <input id="svc-price-amount" type="number" min="0" step="50" placeholder="e.g. 4500">
+          </div>
+          <div class="field">
+            <label for="svc-price-label">Price Display Label</label>
+            <input id="svc-price-label" type="text" placeholder="e.g. From LKR 4,500 or Inspection &amp; Estimate">
+          </div>
+          <div class="field">
+            <label for="svc-order">Display Order</label>
+            <input id="svc-order" type="number" value="1" min="0">
+          </div>
+          <div class="field">
+            <label for="svc-page-url">Service Page URL (optional)</label>
+            <input id="svc-page-url" type="text" placeholder="e.g. ./car-ac-repair/ or leave blank for WhatsApp booking">
+          </div>
+          <div class="field field-full">
+            <label>Service Image</label>
+            <div class="image-picker-row">
+              <img id="svc-image-preview" class="thumb-preview-sm" src="" alt="Service preview" hidden>
+              <div class="image-picker-controls">
+                <input id="svc-image-url" type="text" placeholder="Image URL">
+                <input id="svc-image-alt" type="text" placeholder="Image alt text">
+                <label class="btn btn-secondary btn-sm">
+                  Upload Service Image
+                  <input type="file" id="svc-image-upload" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="svc-seo-title">Service SEO Title</label>
+            <input id="svc-seo-title" type="text">
+          </div>
+          <div class="field">
+            <label for="svc-seo-desc">Service SEO Description</label>
+            <input id="svc-seo-desc" type="text">
+          </div>
+          <div class="field field-full">
+            <div class="toggle-row">
+              <div>
+                <strong>Visible on Public Website</strong>
+                <small>Uncheck to temporarily hide this service without deleting it</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="svc-visible" checked><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="service-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-service-btn">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Media Edit Modal -->
+  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="media-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="media-modal-title">Edit Media Details</h3>
+        <button type="button" class="modal-close" data-close-modal="media-modal" aria-label="Close">&times;</button>
+      </div>
+      <form class="admin-form modal-body" id="media-edit-form">
+        <input type="hidden" id="med-id">
+        <div class="modal-img-preview"><img id="med-preview" src="" alt=""></div>
+        <div class="field">
+          <label for="med-title">Title *</label>
+          <input id="med-title" type="text" required>
+        </div>
+        <div class="field">
+          <label for="med-desc">Description</label>
+          <textarea id="med-desc" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="med-alt">Alt Text (SEO) *</label>
+          <input id="med-alt" type="text" required>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="med-placement">Placement</label>
+            <select id="med-placement">
+              <option value="gallery">Workshop Gallery</option>
+              <option value="banner">Homepage Banner</option>
+              <option value="service">Service Image</option>
+              <option value="feature">Feature Section</option>
+              <option value="og">Open Graph Image</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="med-category">Gallery Category</label>
+            <select id="med-category">
+              <option value="vehicles">Vehicles Serviced</option>
+              <option value="refill">Gas Refill &amp; Gauges</option>
+              <option value="repairs">Repairs &amp; Parts</option>
+              <option value="banner">Banner</option>
+              <option value="service">Service</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="med-order">Display Order</label>
+            <input id="med-order" type="number" min="0" value="0">
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <div class="toggle-row compact">
+              <span>Published</span>
+              <label class="switch"><input type="checkbox" id="med-published" checked><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="media-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-media-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Announcement Modal -->
+  <div class="modal-backdrop" id="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="announcement-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="announcement-modal-title">New Announcement</h3>
+        <button type="button" class="modal-close" data-close-modal="announcement-modal" aria-label="Close">&times;</button>
+      </div>
+      <form class="admin-form modal-body" id="announcement-form">
+        <input type="hidden" id="ann-id">
+        <div class="field">
+          <label for="ann-title">Announcement Title *</label>
+          <input id="ann-title" type="text" required placeholder="e.g. Free A/C Check This Week">
+        </div>
+        <div class="field">
+          <label for="ann-message">Message *</label>
+          <textarea id="ann-message" rows="3" required placeholder="Book your R134a gas check before Friday…"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="ann-type">Type</label>
+            <select id="ann-type">
+              <option value="promo">Promotion</option>
+              <option value="holiday">Special Holiday</option>
+              <option value="closure">Closure Notice</option>
+              <option value="notice">General Notice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ann-badge">Badge Label</label>
+            <input id="ann-badge" type="text" placeholder="e.g. Offer, Holiday, Notice">
+          </div>
+          <div class="field">
+            <label for="ann-cta-label">CTA Button Text (optional)</label>
+            <input id="ann-cta-label" type="text" placeholder="e.g. Book Now">
+          </div>
+          <div class="field">
+            <label for="ann-cta-url">CTA Link (optional)</label>
+            <input id="ann-cta-url" type="text" placeholder="e.g. #booking">
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>Active on Website</strong>
+            <small>Display this announcement on the live site</small>
+          </div>
+          <label class="switch"><input type="checkbox" id="ann-active" checked><span class="slider"></span></label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="announcement-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-announcement-btn">Save Announcement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Media Picker Modal (for Hero Banner / OG Image) -->
+  <div class="modal-backdrop" id="picker-modal" role="dialog" aria-modal="true" aria-labelledby="picker-modal-title" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="picker-modal-title">Select Image from Media Library</h3>
+        <button type="button" class="modal-close" data-close-modal="picker-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-grid" id="picker-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

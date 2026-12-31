@@ -1,4 +1,12 @@
-const WHATSAPP_NUMBER = '94776635799';
+import { hydratePublicCms } from './cms-public.js';
+
+let whatsappNumber = '94776635799';
+let cmsHoursConfig = {
+  closedOnSundays: true,
+  nextPoyaDate: null,
+  tempClosed: false,
+  tempClosureTitle: '',
+};
 
 /* ==========================================================================
    MOBILE NAVIGATION DRAWER
@@ -148,11 +156,17 @@ if (bookingDateInput) {
   bookingDateInput.addEventListener('change', () => {
     syncQuickDateButtons();
     if (!bookingDateInput.value) return;
-    if (getDayOfWeek(bookingDateInput.value) === 0) {
+    if (getDayOfWeek(bookingDateInput.value) === 0 && cmsHoursConfig.closedOnSundays) {
       setFieldError(
         'booking-date-error',
         bookingDateInput,
         'The workshop is closed on Sundays. Please pick Monday–Saturday or tap "Next Open Day".'
+      );
+    } else if (cmsHoursConfig.nextPoyaDate && bookingDateInput.value === cmsHoursConfig.nextPoyaDate) {
+      setFieldError(
+        'booking-date-error',
+        bookingDateInput,
+        'The workshop is closed on this Poya Day. Please choose another date.'
       );
     } else {
       clearFieldError('booking-date-error', bookingDateInput);
@@ -250,11 +264,18 @@ if (bookingForm) {
     if (!dateVal) {
       setFieldError('booking-date-error', bookingDateInput, 'Please choose a preferred date.');
       invalidTargets.push(bookingDateInput);
-    } else if (getDayOfWeek(dateVal) === 0) {
+    } else if (getDayOfWeek(dateVal) === 0 && cmsHoursConfig.closedOnSundays) {
       setFieldError(
         'booking-date-error',
         bookingDateInput,
         'The workshop is closed on Sundays. Please pick Monday–Saturday.'
+      );
+      invalidTargets.push(bookingDateInput);
+    } else if (cmsHoursConfig.nextPoyaDate && dateVal === cmsHoursConfig.nextPoyaDate) {
+      setFieldError(
+        'booking-date-error',
+        bookingDateInput,
+        'The workshop is closed on this Poya Day. Please choose another date.'
       );
       invalidTargets.push(bookingDateInput);
     } else {
@@ -292,7 +313,7 @@ if (bookingForm) {
       'Please let me know if this time is available.',
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener');
 
     if (previewText) previewText.textContent = message;
@@ -341,7 +362,7 @@ document.querySelectorAll('.faq-trigger').forEach((trigger) => {
    WORKSHOP IMAGE GALLERY FILTERS & LIGHTBOX
    ========================================================================== */
 const galleryFilterButtons = document.querySelectorAll('.gallery-filter');
-const galleryCards = Array.from(document.querySelectorAll('#gallery-grid .gallery-card'));
+const galleryGrid = document.getElementById('gallery-grid');
 const lightbox = document.getElementById('gallery-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxTitle = document.getElementById('lightbox-title');
@@ -351,22 +372,31 @@ const lightboxClose = document.getElementById('lightbox-close');
 const lightboxPrev = document.getElementById('lightbox-prev');
 const lightboxNext = document.getElementById('lightbox-next');
 
-let activeGalleryList = galleryCards;
+function getGalleryCards() {
+  return Array.from(document.querySelectorAll('#gallery-grid .gallery-card'));
+}
+
+let activeGalleryList = getGalleryCards();
 let activeIndex = 0;
 let lastGalleryTrigger = null;
 
+function applyActiveGalleryFilter() {
+  const activeBtn = document.querySelector('.gallery-filter.is-active');
+  const filter = activeBtn?.dataset.filter || 'all';
+  getGalleryCards().forEach((card) => {
+    const hide = filter !== 'all' && card.dataset.category !== filter;
+    card.classList.toggle('is-hidden', hide);
+  });
+}
+
 galleryFilterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    const filter = btn.dataset.filter;
     galleryFilterButtons.forEach((b) => {
       const selected = b === btn;
       b.classList.toggle('is-active', selected);
       b.setAttribute('aria-selected', String(selected));
     });
-    galleryCards.forEach((card) => {
-      const hide = filter !== 'all' && card.dataset.category !== filter;
-      card.classList.toggle('is-hidden', hide);
-    });
+    applyActiveGalleryFilter();
   });
 });
 
@@ -385,7 +415,7 @@ function renderLightboxAt(index) {
 function openGalleryLightbox(card) {
   if (!lightbox) return;
   lastGalleryTrigger = card;
-  activeGalleryList = galleryCards.filter((c) => !c.classList.contains('is-hidden'));
+  activeGalleryList = getGalleryCards().filter((c) => !c.classList.contains('is-hidden'));
   const startIdx = Math.max(0, activeGalleryList.indexOf(card));
   renderLightboxAt(startIdx);
   lightbox.hidden = false;
@@ -400,14 +430,17 @@ function closeGalleryLightbox() {
   lastGalleryTrigger?.focus();
 }
 
-galleryCards.forEach((card) => {
-  card.addEventListener('click', () => openGalleryLightbox(card));
-  card.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      openGalleryLightbox(card);
-    }
-  });
+galleryGrid?.addEventListener('click', (event) => {
+  const card = event.target.closest('.gallery-card');
+  if (card) openGalleryLightbox(card);
+});
+
+galleryGrid?.addEventListener('keydown', (event) => {
+  const card = event.target.closest('.gallery-card');
+  if (card && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    openGalleryLightbox(card);
+  }
 });
 
 lightboxClose?.addEventListener('click', closeGalleryLightbox);
@@ -422,4 +455,46 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeGalleryLightbox();
   if (event.key === 'ArrowLeft') renderLightboxAt(activeIndex - 1);
   if (event.key === 'ArrowRight') renderLightboxAt(activeIndex + 1);
+});
+
+/* ==========================================================================
+   LIVE CMS HYDRATION FROM SUPABASE
+   ========================================================================== */
+hydratePublicCms({
+  onBusinessConfig: ({ whatsappNumber: waNum, settings }) => {
+    if (waNum) whatsappNumber = waNum;
+    if (settings) {
+      cmsHoursConfig = {
+        closedOnSundays: settings.closed_on_sundays !== false,
+        nextPoyaDate: settings.next_poya_date || null,
+        tempClosed: Boolean(settings.temp_closed),
+        tempClosureTitle: settings.temp_closure_title || '',
+      };
+    }
+  },
+  onServicesUpdated: () => {
+    bookingForm?.querySelectorAll('input[name="service"]').forEach((radio) => {
+      radio.addEventListener('change', () => clearFieldError('booking-service-error', null));
+    });
+    if (preselectedService && bookingForm) {
+      const match = Array.from(bookingForm.querySelectorAll('input[name="service"]')).find(
+        (radio) => radio.value.toLowerCase() === preselectedService.toLowerCase()
+      );
+      if (match) match.checked = true;
+    }
+    document.querySelectorAll('#services .service-row').forEach((row) => {
+      if (row.getAttribute('href') === '#booking') {
+        row.addEventListener('click', () => {
+          const svcName = row.dataset.cmsService;
+          const match = Array.from(bookingForm?.querySelectorAll('input[name="service"]') || []).find(
+            (r) => r.value.toLowerCase() === String(svcName || '').toLowerCase()
+          );
+          if (match) match.checked = true;
+        });
+      }
+    });
+  },
+  onGalleryUpdated: () => {
+    applyActiveGalleryFilter();
+  },
 });
