@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        admin: 'admin/index.html',
         carAcRepair: 'car-ac-repair/index.html',
         carAcGasRefill: 'car-ac-gas-refill/index.html',
         carAcCompressorRepair: 'car-ac-compressor-repair/index.html',
