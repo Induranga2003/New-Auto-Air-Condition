@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/analytics.css">
 </head>
 <body class="admin-body">
   <!-- Toast notification stack -->
@@ -138,6 +139,10 @@
         <button type="button" class="nav-item" data-section="seo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
           <span>SEO &amp; Open Graph</span>
+        </button>
+        <button type="button" class="nav-item" data-section="analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+          <span>Analytics</span>
         </button>
       </nav>
 
@@ -758,6 +763,13 @@
               <p class="empty-muted">Loading images…</p>
             </div>
           </div>
+        </section>
+
+        <!-- ================================================================
+             8. ANALYTICS DASHBOARD (Independent Module)
+             ================================================================ -->
+        <section class="panel" id="panel-analytics" data-panel="analytics" hidden>
+          <div id="analytics-root"></div>
         </section>
       </main>
     </div>

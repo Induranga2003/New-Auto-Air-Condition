@@ -16,6 +16,7 @@ import {
   formatBytes,
   slugifyFilename,
 } from './image-optimizer.js';
+import { initAnalyticsModule } from './analytics-admin.js';
 
 const supabase = getSupabaseClient();
 
@@ -27,6 +28,7 @@ const SECTION_META = {
   services: ['Services Management', 'Create, price, reorder, show/hide, and edit workshop services'],
   homepage: ['Homepage & Announcements', 'Edit hero banners, section copy, CTAs, and promotional notices'],
   seo: ['SEO & Open Graph', 'Manage search metadata, social share images, and image alt text'],
+  analytics: ['Analytics & Performance', 'Website traffic, customer inquiries, SEO search metrics, and workshop performance'],
 };
 
 const state = {
@@ -275,8 +277,18 @@ function switchSection(sectionKey) {
   $('topbar-title').textContent = title;
   $('topbar-subtitle').textContent = subtitle;
 
+  if (sectionKey === 'analytics' && analyticsController) {
+    analyticsController.onPanelOpened();
+  }
+
   closeMobileSidebar();
 }
+
+const analyticsController = initAnalyticsModule({
+  getSessionUser: () => state.user,
+  getServices: () => state.services,
+  showToast,
+});
 
 document.querySelectorAll('#sidebar-nav .nav-item').forEach((btn) => {
   btn.addEventListener('click', () => switchSection(btn.dataset.section));

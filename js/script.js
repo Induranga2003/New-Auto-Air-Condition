@@ -1,4 +1,5 @@
 import { hydratePublicCms } from './cms-public.js';
+import { initPublicAnalytics } from './analytics-tracker.js';
 
 let whatsappNumber = '94776635799';
 let cmsHoursConfig = {
@@ -314,6 +315,7 @@ if (bookingForm) {
     ].join('\n');
 
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    document.dispatchEvent(new CustomEvent('naac:booking-submitted', { detail: { service: selectedService } }));
     window.open(whatsappUrl, '_blank', 'noopener');
 
     if (previewText) previewText.textContent = message;
@@ -498,3 +500,5 @@ hydratePublicCms({
     applyActiveGalleryFilter();
   },
 });
+
+initPublicAnalytics();
